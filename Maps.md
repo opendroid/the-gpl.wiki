@@ -31,3 +31,4 @@ You can choose any `key` type as long as it is comparable and there is no restri
 1. Map of keys of array and value as struct type
 1. Map of keys of string type and value of map type
 
+[Go play with simple map example.](https://play.golang.org/p/omuONs6jstu)
