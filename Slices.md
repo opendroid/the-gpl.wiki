@@ -20,4 +20,4 @@ var inner []string                 // Inner planets, explicit, nil slice not def
 var outer []string                 // Outer planets, nil slice not defined yet
 tno := bodies[9:13]                // Trans-Neptune objects, notice 13.
 ```
-
+[Go play slices overlying an array of space objects.](https://play.golang.org/p/FJacez6VARh)
