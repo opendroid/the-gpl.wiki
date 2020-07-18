@@ -23,6 +23,7 @@ var outer []string                 // Outer planets, nil slice not defined yet
 tno := bodies[9:13]                // Trans-Neptune objects, notice 13.
 ```
 [Go play slices overlying an array of space objects.](https://play.golang.org/p/FJacez6VARh) 
+
 Notice that:
 1. Slices `planets` and `inner` have same pointer address.
 1. Array has same `len()` and `cap()`
