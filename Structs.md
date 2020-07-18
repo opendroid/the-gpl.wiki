@@ -22,11 +22,11 @@ pp1 := new(Point) // Get a pointer to struct, not initialed yet
 *pp1 = Point{5,6} // Equivalent to definition below
 pp := &Point{3,4}
 ```
-[Go play struct definitions.](https://play.golang.org/p/q4klmGUcDMM)
+[Go play with struct definitions.](https://play.golang.org/p/q4klmGUcDMM)
 
 ## Struct Embedding
 
-Here is example of anonymous field from the book. Note that you can not have two anonymous fields of same type. In order to access them from outside the package all intermediary structs need to be Capitalized. 
+Anonymous struct definitions are used for simpler composition. Here is example of anonymous field from the book. Note that you can not have two anonymous fields of same type. In order to access them from outside the package all intermediary structs need to be Capitalized. 
 ```go
 type Point struct {
   X, Y int
