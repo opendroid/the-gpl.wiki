@@ -11,9 +11,21 @@ Struct is aggregate data types, that groups zero or named values (of arbitrary t
 1. struct can have anonymous fields (struct embedding) 
 1. Like array they are passed as values. So use pointers if need to be passed to functions
 
+## Struct Literals
+
+Examples of struct literals are as under:
+```go
+type Point struct {X, Y int} // Define struct
+p := Point{X: 1, Y:2} // Specify key explicitly, any order
+p1 := Point{1,2} // No keys specified, fields are assumed in order, X first then Y
+pp := &Point{3,4}
+pp1 := new(Point)
+*pp1 = Point(5,6) // Equivalent to pp declaration 
+```
 
 ## Struct Embedding
 
+Here is example of anonymous field from the book. Note that you can not have two anonymous fields of same type. In order to access them from outside the package all intermediary structs need to be Capitalized. 
 ```go
 type Point struct {
   X, Y int
