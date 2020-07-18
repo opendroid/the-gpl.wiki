@@ -37,3 +37,5 @@ You can also use index in literal to denote specific element.
 ```go
 var someNamedPlanets = [8]string{2: "Earth", 5: "Saturn"} 
 ```
+
+[Go play using Arrays as map keys.](https://play.golang.org/p/Lw24QyWEGIS)
