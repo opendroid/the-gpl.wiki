@@ -26,7 +26,7 @@ pp := &Point{3,4}
 
 ## Struct Embedding
 
-Anonymous struct definitions are used for simpler composition. Here is example of anonymous field from the book. Note that you can not have two anonymous fields of same type. In order to access them from outside the package all intermediary structs need to be Capitalized. 
+Anonymous struct definitions are used for simpler composition. Here is example of anonymous field from the book. Note that you can not have two anonymous fields of same type. In order to access them from outside the package all intermediary structs need to be Capitalized. Anonymous definitions do no have short-hand literal definitions.
 ```go
 type Point struct {
   X, Y int
@@ -53,9 +53,20 @@ Then we can refer to these as:
 
 ```go
 var w Wheel
-w.X = 10
-w.Y = 10
-w.Radius = 20
-w.Spokes = 30
+w.X = 10; w.Y = 10; w.Radius = 20; w.Spokes = 30
+// These are not allowed:
+// w1 := Wheel{10, 10, 20, 30}
+// s2 := Wheel{X:10, Y:10, Radius:20, Spokes:30}
 ```
 
+It follows shape type structure, e:g:
+```go
+ w := Wheel{Circle{Point{X: 10, Y:10}, 20}, 30}
+ w1 := Wheel{
+   Circle: Circle{
+      Point: Point{X: 10, Y:10},
+      Radius: 20,
+   }
+   Spokes: 30, // NOTE: Trailing comma
+ }
+``
