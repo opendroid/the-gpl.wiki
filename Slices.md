@@ -17,7 +17,7 @@ Create various slices over underlying space objects. Note that since all slices 
 // Underlying array: bodies: 13 of them
 bodies := [...]string{"Sun", "Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn",
                       "Uranus", "Neptune", "Pluto", "Haumea", "Makemake", "Gonggong"}
-var planets []string = bodies[1:9] // Implicit slice, 9 not included
+var planets []string = bodies[1:9] // Explicit []string slice, idx 9 not included
 var inner []string                 // Inner planets, explicit, nil slice not defined yet
 var outer []string                 // Outer planets, nil slice not defined yet
 tno := bodies[9:13]                // Trans-Neptune objects, notice 13.
