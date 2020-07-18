@@ -18,10 +18,11 @@ Examples of struct literals are as under:
 type Point struct {X, Y int} // Define struct
 p := Point{X: 1, Y:2} // Specify key explicitly, any order
 p1 := Point{1,2} // No keys specified, fields are assumed in order, X first then Y
+pp1 := new(Point) // Get a pointer to struct, not initialed yet
+*pp1 = Point{5,6} // Equivalent to definition below
 pp := &Point{3,4}
-pp1 := new(Point)
-*pp1 = Point(5,6) // Equivalent to pp declaration 
 ```
+[Go play struct definitions.](https://play.golang.org/p/q4klmGUcDMM)
 
 ## Struct Embedding
 
