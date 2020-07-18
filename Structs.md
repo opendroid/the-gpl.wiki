@@ -1,0 +1,48 @@
+# Go Structs
+
+Struct is aggregate data types, that groups zero or named values (of arbitrary type) as a single entity. Each value is called a `field`.
+
+1. Fields are usually written one per line
+1. A field is exported `if it begins with a capital` letter
+1. Named struct can not have a filed with same type, instead use a pointer to it
+1. Zero value of struct is zero value of individual fields
+1. If all fields are comparable the struct is itself comparable 
+1. Comparable structs can be used as `map` keys
+1. struct can have anonymous fields (struct embedding) 
+1. Like array they are passed as values. So use pointers if need to be passed to functions
+
+
+## Struct Embedding
+
+```go
+type Point struct {
+  X, Y int
+}
+```
+
+Include `Point` in definition of Circle as anonymous field.
+```go
+type Circle struct {
+  Point
+  Radius int
+}
+```
+
+Use `Circle` in definition of wheel as anonymous field:
+```go
+type Wheel struct {
+  Circle
+  Spokes int
+}
+```
+
+Then we can refer to these as:
+
+```go
+var w Wheel
+w.X = 10
+w.Y = 10
+w.Radius = 20
+w.Spokes = 30
+```
+
