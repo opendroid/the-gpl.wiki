@@ -3,6 +3,7 @@
 An array is **fixed-length** sequence of zero of more elements of a particular type. Some salient features:
 1. It is of fixed length. 
 1. Two same length arrays can be assigned, compared (`==` and `!=`) if underlying types are comparable. 
+1. Since arrays are comparable they can be used as keys in maps.
 1. Arrays are passed by copy **NOT** by reference as in C. Check if these are efficient for your use-cases.
 1. Arrays can not be declared constants, as they are evaluated during runtime not compile time.
 
