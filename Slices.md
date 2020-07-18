@@ -5,7 +5,7 @@ Slice is lightweight data-structure that provides access to sub-sequence of unde
 * Length of number if elements in slice
 * Capacity of number of elements a slice can hold. 
 
-Typically `newSlice = append(toSlice, anElement)` MAY copy underlying array to a new one with increase capacity, if it runs off space. 
+Typically `newSlice = append(toSlice, anElement)` MAY copy underlying array to a new one with increase capacity, if it runs off space. For safety, unlike arrays, slices are NOT comparable. It means that we can-not apply `==` or `!=` operators and can-not use them as map keys. 
 
 ## Example
 
