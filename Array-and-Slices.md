@@ -8,7 +8,7 @@ An array is **fixed-length** sequence of zero of more elements of a particular t
 
 ## Language Constructs
 
-You can declare arrays 
+You can declare arrays as known sized elements.
 ```go
 // Declare array of 4 planets
 var terrestrialPlanets = [4]string{"Mercury", "Venus", "Earth", "Mars"}
@@ -16,4 +16,5 @@ var terrestrialPlanets = [4]string{"Mercury", "Venus", "Earth", "Mars"}
 var gasPlanets = [...]string{"Jupiter", "Saturn", "Uranus", "Neptune"}
 ```
 
-Example: [go play array initializatioon](https://play.golang.org/p/seiQDbJlfd4)
+Example: [go play array initialization](https://play.golang.org/p/1fF40HNLMcj)
+
