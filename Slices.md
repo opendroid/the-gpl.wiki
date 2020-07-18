@@ -3,7 +3,9 @@
 Slice is lightweight data-structure that provides access to sub-sequence of underlying array. It is defined as `[]T` for element of type `T`. Multiple slices can have same underlying array. It has three elements:
 * Pointer to first element (not necessarily first element of underlying array)
 * Length of number if elements in slice
-* Capacity 
+* Capacity of number of elements a slice can hold. 
+
+Typically `newSlice = append(toSlice, anElement)` MAY copy underlying array to a new one with increase capacity, if it runs off space. 
 
 ## Example
 
