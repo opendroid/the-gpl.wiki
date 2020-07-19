@@ -9,7 +9,7 @@ typedef Planets struct {
 }
 ```
 
-Conversion from JSON to struct fields is called Un-marshaling. It is enabled by reflection on struct tags. These tags enable encoding/decoding from various formats like XML, ORM or your custom format. [Go play struct tags.](https://play.golang.org/p/2CmBDG99RSA). 
+Conversion from JSON to struct fields is called Un-marshaling. It is enabled by golang reflection on struct tags. These string literal tags (eg: `json:"name"` above) enable encoding/decoding from various formats like XML, ORM or your custom format. [Go play struct tags.](https://play.golang.org/p/2CmBDG99RSA). 
 
 ## [import "encoding/json"](https://golang.org/pkg/encoding/json/)
 
