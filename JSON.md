@@ -3,8 +3,10 @@
 JSON (JavaScript Object Notation) is an encoding of JavaScript values - strings, numbers, booleans, arrays and objects as unicode text. Marshaling, converting from struct to JSON, uses Go struct fields names for JSON object keys through reflection.  Only exported fields are marshaled. eg:
 
 ```go
-  Planet   string  `json:"planet"`
-  GasGiant bool `json:"gas_giant,omitempty"`
+typedef Planets struct {
+  Name     string  `json:"name"`
+  GasGiant bool    `json:"gas_giant,omitempty"`
+}
 ```
 
 Conversion from JSON to struct fields is called Un-marshaling. 
