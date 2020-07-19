@@ -1,0 +1,14 @@
+# JSON in Go
+
+JSON (JavaScript Object Notation) is an encoding of JavaScript values - strings, numbers, booleans, arrays and objects as unicode text. Marshaling, converting from struct to JSON, uses Go struct fields names for JSON object keys through reflection.  Only exported fields are marshaled. eg:
+
+```go
+  Year  int  `json:"released"`
+  Color bool `json:"color,omitempty"`
+```
+
+Conversion from JSON to struct fields is called Un-marshaling. 
+
+## [import "encoding/json"](https://golang.org/pkg/encoding/json/)
+
+JSON encoding golang package provides helpers to encode and decode structs types to json. `json.Marshal()` converts a Golang struct into `[]byte` of JSON values. The reverse operation of JSON to struct type is accomplished by `json.Unmarshal()`. json package. For better throughput json package also provides `json.Encoder()` and `json.Decoder()` stream APIs.
