@@ -14,3 +14,6 @@ Conversion from JSON to struct fields is called Un-marshaling.
 ## [import "encoding/json"](https://golang.org/pkg/encoding/json/)
 
 JSON encoding golang package provides helpers to encode and decode structs types to json. `json.Marshal()` converts a Golang struct into `[]byte` of JSON values. The reverse operation of JSON to struct type is accomplished by `json.Unmarshal()` json package. For better throughput json package also provides `json.Encoder()` and `json.Decoder()` stream interface APIs.
+
+1. [Go play with json.MarshalIndent.](https://play.golang.org/p/klMqZUXZ3GL)
+1. [Go play with json.Unmarshal.](https://play.golang.org/p/bRLzJl9Ii9P)
