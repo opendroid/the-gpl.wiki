@@ -11,7 +11,7 @@ Typically `newSlice = append(toSlice, anElement)` MAY copy underlying array to a
 
 Create various slices over underlying space objects. Note that since all slices in this example are overlaying same array, if one of them over-writes a element, it will be reflected in all slices and array. 
 
-![Slices overlaying array](https://lh3.googleusercontent.com/Es43Yher4l_F2Uv1ceDvrxN3wE-Dz-P0982sCzOIiiRFti50uxVdMsaBcKzvVaMKkU1qSss4hXfJRDcVa16tPM99MD57KWYMqaCBeIwLOumla9F_jyiX1kzVNEX23ta4E_PA6XQYjpqhXO7iZT23i5SH9lHnC4yEQVIp2ucJQf6LSxvCVyqQ3IPMqM2UCTv1HPe9I41E6QG5nL3T5RNkMrFa-gL-X8CxAJXGB39FD_blyS2PJ6gq1wcXzVFlEB1pooI3EJ-7-ULklCBw4nk1Gt1cG7hNVUFLsVRkTBFOHkDcTMCToijR9-3Y6sGpF4x_s18GPzylxyKLmjuxuiiTukoztgjW6XukLE9fI6iHIH0GB2zBompfIZCZU4qms3kQ_DbuU6yJhI4suhA-nFL6H-8Qv6lvnuK67D5MszWS-FR_T8FWAk5Norr29IMk6Di2QWLlZb6CbhIX7GgADASA94crbc6pPrEzMKeMu8H34L2AXLwWROPN6zSiEuCe4cWff3ujrFlvMG845lBtKikgRYlRLHLh29Z6cjL1K5LTTJIepro8CCpIUGMJJarTiRb6ViX2nAfitch6SA6jnjwC_XksuJ55vpXnDk4-FWW6oTFtV3FwzJiuOSfQEMlEixCEAngWSaakYXcJvgZ7fvoscb-j9GtS5n4aen3sUpuzEJ2N_hM1nnriRAN3xxi53gU=w1580-h1616-no?authuser=0)
+![Slices overlaying array](https://lh3.googleusercontent.com/pw/ACtC-3fAthoKwiWBp4kajEyq0p8vndMGi9vaOFs3yNC4obU9LTMWBo1PNafWORQCtTJyzWm85wFFjHHQKXZckrFFdHeKiuwgk_5RE_YoF-Gl1AzNly8MO5cMwdqMzLPIOBm4W5zQzJldR1lvI26rH6tfxryZlg=w1630-h1666-no?authuser=0)
 
 ```go
 // Underlying array: bodies: 13 of them
