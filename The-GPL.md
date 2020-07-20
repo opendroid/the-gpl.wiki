@@ -1,5 +1,5 @@
 # Go
-The GO Programming is a modern 21st century language for the cloud. It is THE cloud programming language, with a `cultural agenda for radical simplicity`. Its goals are to be:
+The GO Programming is a modern 21st century language for the cloud. It is THE cloud programming language, with a **cultural agenda for radical simplicity**. Its goals are to be:
 
 1. Expressive
 2. Efficient in compilation and execution
