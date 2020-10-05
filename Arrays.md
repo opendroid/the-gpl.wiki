@@ -39,3 +39,4 @@ var someNamedPlanets = [8]string{2: "Earth", 5: "Saturn"}
 ```
 
 [Go play using Arrays as map keys.](https://play.golang.org/p/Lw24QyWEGIS)
+[Go play array passed as copy.](https://play.golang.org/p/MfaY0BmTuD1)
