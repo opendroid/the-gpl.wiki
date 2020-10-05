@@ -23,6 +23,32 @@ shop := map[string]float{
 }
 ```
 
+## Maps passing to func
+Maps are passed as a reference to functions, though technical details are a bit involved. Read up [If a map isn’t a reference variable, what is it?](https://dave.cheney.net/2017/04/30/if-a-map-isnt-a-reference-variable-what-is-it). In short
+1. A map value is a pointer to a runtime.hmap structure.
+1. Maps, like channels, but unlike slices, are just pointers to runtime types.
+
+See [example in playground](https://play.golang.org/p/ruk-pSnjgtQ):
+```go
+// addSomeUSStates will add or override these keys in caller
+func addSomeUSStates(m map[string]string) {
+	m["al"] = "ALABAMA"
+	m["ca"] = "CALIFORNIA"
+	m["co"] = "COLORDO"
+	m["fl"] = "FLORIDA"
+}
+
+func main() {
+	// Create a map and add some values to it.
+	m := make(map[string]string)
+	m["ga"] = "GEORGIA" // Some inital values
+	m["nv"] = "NEVADA"
+
+	addSomeUSStates(m) // Note that more k/v will be added.
+}
+```
+
+
 ### Examples
 You can choose any `key` type as long as it is comparable and there is no restriction on `value` type.
 
