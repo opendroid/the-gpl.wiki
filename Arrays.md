@@ -38,5 +38,5 @@ You can also use index in literal to denote specific element.
 var someNamedPlanets = [8]string{2: "Earth", 5: "Saturn"} 
 ```
 
-[Go play using Arrays as map keys.](https://play.golang.org/p/Lw24QyWEGIS)
-[Go play array passed as copy.](https://play.golang.org/p/MfaY0BmTuD1)
+1. [Go play using Arrays as map keys.](https://play.golang.org/p/Lw24QyWEGIS)
+1. [Go play array passed as copy.](https://play.golang.org/p/MfaY0BmTuD1)
