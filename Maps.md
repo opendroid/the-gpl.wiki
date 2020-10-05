@@ -24,7 +24,7 @@ shop := map[string]float{
 ```
 
 ## Maps passing to func
-Maps are passed as a reference to functions, though technical details are a bit involved. Read up [If a map isn’t a reference variable, what is it?](https://dave.cheney.net/2017/04/30/if-a-map-isnt-a-reference-variable-what-is-it). In short
+Maps are passed as a reference to functions, though technical details are a bit involved. Read up [If a map isn’t a reference variable, what is it?](https://dave.cheney.net/2017/04/30/if-a-map-isnt-a-reference-variable-what-is-it) In short:
 1. A map value is a pointer to a runtime.hmap structure.
 1. Maps, like channels, but unlike slices, are just pointers to runtime types.
 
