@@ -28,3 +28,5 @@ Notice that:
 1. Slices `planets` and `inner` have same pointer address.
 1. Array has same `len()` and `cap()`
 
+## Passed as reference
+Note that slices are passed as a reference in Golang. Example [Slice passed as a reference](https://play.golang.org/p/wYlisi7smtm). However note the `s = append(s, item)` usage returns a slice.
