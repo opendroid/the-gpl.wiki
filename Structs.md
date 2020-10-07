@@ -70,3 +70,18 @@ It follows shape type structure, e:g:
    Spokes: 30, // NOTE: Trailing comma
  }
 ```
+
+## Nameless fields
+
+A struct may have nameless fields. You can use name of the type to access this. [See example on playground](https://play.golang.org/p/ZK9S6VU4yuB).
+
+```go
+type Celsius float64
+type Farhenheit float64
+
+type temp struct {
+  Celsius    // Anonymous field, to access use name of type,  Celsius
+  Fahrenheit // Anonymous field, to access use name of type,  Farhenheit
+  float64    // Anonymous field, to access use name of type,  float64
+}
+```
