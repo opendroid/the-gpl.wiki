@@ -30,3 +30,6 @@ Notice that:
 
 ## Passed as reference
 Note that [slices are passed as a reference](https://play.golang.org/p/wYlisi7smtm) in `Go`. However note the `s = append(s, item)` usage returns a slice.
+
+## Strings and Byte arrays
+Since strings are immutable in golang. To do operations on a string, it may first be converted to a []byte slice. Here is an example that picks anagrams in a array of words. [](https://play.golang.org/p/zR4tsDPtRnT)
