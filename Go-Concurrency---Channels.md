@@ -61,3 +61,35 @@ when sender wants receiver to know that all data has been sent. There are three 
 1. Use `range` to read the values
 2. Use pattern `v, ok := <- ch` if ok is `false` channel is closed.
 3. Returns zero-value immediately.
+
+See [example of closing a channel](https://play.golang.org/p/JI9cKzsc7qz) and receiver determining if a channel is closed using 2 and 3 above.
+
+### Using ok Pattern
+Similar to maps, channel return ok as true if value is read from channel. And false, it is read from closed channel.
+```go
+	for {
+		select {
+		case x, ok := <-ints:
+			if ok == true {
+				fmt.Printf("%d ", x)
+			} else {
+				fmt.Printf("\n2. readInts: Channel is closed.")
+				break readInts // channel closed, break out of `readInts:` block
+			}
+		}
+	}
+```
+
+### Closed channel returns zero-value immediately
+```go
+// isClosed checks if a channel is closed
+func isClosed(ch chan int) bool {
+	select {
+	case <-ch:
+		return true
+	default:
+		return false
+	}
+}
+```
+
