@@ -61,7 +61,7 @@ when sender wants receiver to know that all data has been sent. There are three 
 2. Use pattern `v, ok := <- ch` if ok is `false` channel is closed.
 3. Returns zero-value immediately.
 
-See [example of closing a channel](https://play.golang.org/p/JI9cKzsc7qz) and receiver determining if a channel is closed using 2 and 3 above.
+See [example of closing a channel](https://play.golang.org/p/cvS7zpn_jqS) and receiver determining if a channel is closed using 2 and 3 above.
 
 ### Using ok Pattern
 Similar to maps, channel return ok as true if value is read from channel. And false, it is read from closed channel.
