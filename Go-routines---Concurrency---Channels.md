@@ -7,4 +7,4 @@
 **Channels** are communication mechanisms used to pass data among go-routines. A channel is created using 
 ```go
  ch := make(chan int) // create a synchronous channel to pass ints
-``
+```
