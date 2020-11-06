@@ -47,4 +47,4 @@ It is not necessary to close a channel, as channels not closed are reclaimed by 
 when sender wants receiver to know that all data has been sent. There are three ways for receiver to know channel is closed:
 1. Use `range` to read the values
 2. Use pattern `v, ok := <- ch` if ok is `false` channel is closed.
-3. Returns zero-value immedditely.
+3. Returns zero-value immediately.
