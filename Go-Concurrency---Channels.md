@@ -23,7 +23,7 @@ Channels support three operations:
 
 ### Unbuffered or synchronous channels
 
-Create unbuffered channel by using 0 in capacity argument of make. A **Send** operation on a unbuffered channel blocks the sending go-routine until data is read from the channel. 
+Create unbuffered channel by using 0 in capacity argument of make. A **Send** operation on a unbuffered channel blocks the sending go-routine until data is read from the channel, [Playground example](https://play.golang.org/p/vR7joIGicW3). 
 
 ```go
   ch := make(chan int) // create unbuffered int channel
@@ -32,12 +32,19 @@ Create unbuffered channel by using 0 in capacity argument of make. A **Send** op
   go func () {
      ch <- 1
      ch <- 2 // Blocks until, 1 ch is read from ch. Blocks forever
-     wait <-- struct{}{}
+     wait <- struct{}{}
   }()
   <- ch // read 1
   <- ch // wait until 2 is written
   <- wait // for anonymous go-routine to finish. Used to explain concept
-
 ```
 
 Buffered channels can be used to synchronize go-routines. 
+
+
+### Closing channels
+It is not necessary to close a channel, as channels not closed are reclaimed by garbage collector. It is only necessary to close a channel 
+when sender wants receiver to know that all data has been sent. There are three ways for receiver to know channel is closed:
+1. Use `range` to read the values
+2. Use pattern `v, ok := <- ch` if ok is `false` channel is closed.
+3. Returns zero-value immedditely.
