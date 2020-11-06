@@ -54,7 +54,6 @@ func squares (out chan<- int, in <-chan int) {}
 ```
 
 
-
 ### Closing channels
 It is not necessary to close a channel, as channels not closed are reclaimed by garbage collector. It is only necessary to close a channel 
 when sender wants receiver to know that all data has been sent. There are three ways for receiver to know channel is closed:
