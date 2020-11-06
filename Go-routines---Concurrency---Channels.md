@@ -19,4 +19,25 @@ Channels support three operations:
 1. **receive** `value = <- ch` receives a value from channel, ch
 1. `close(ch)`, closes a channel:
   * a send on closed channel will cause panic and 
-  * a receive on closed channel will fetch unread data or immediately return zero-value if empty
+  * a receive on closed channel will fetch unread data and then immediately return zero-value if empty
+
+### Unbuffered or synchronous channels
+
+Create unbuffered channel by using 0 in capacity argument of make. A **Send** operation on a unbuffered channel blocks the sending go-routine until data is read from the channel. 
+
+```go
+  ch := make(chan int) // create unbuffered int channel
+  wait := make(chan struct{}, 0) // or, create unbuffered message channel
+
+  go func () {
+     ch <- 1
+     ch <- 2 // Blocks until, 1 ch is read from ch. Blocks forever
+     wait <-- struct{}{}
+  }()
+  <- ch // read 1
+  <- ch // wait until 2 is written
+  <- wait // for anonymous go-routine to finish. Used to explain concept
+
+```
+
+Buffered channels can be used to synchronize go-routines. 
