@@ -39,7 +39,20 @@ Create unbuffered channel by using 0 in capacity argument of make. A **Send** op
   <- wait // for anonymous go-routine to finish. Used to explain concept
 ```
 
-Buffered channels can be used to synchronize go-routines. 
+Buffered channels can be used to:
+1. Synchronize go-routines. 
+1. Create pipeline among go-routines
+1. Create unidirectional data paths e.g input channel (mnemonic: <- chan) or output channel (mnemonic: chan<-).
+
+Example of unidirectional channel:
+```go
+// printers argument is a read only "in" channel. It can not write "in" channel.
+func printers (in <-chan int) {}
+
+// squares writes squares in "out" channel of corresponding ints "in" channel. It can not read "out" channel
+func squares (out chan<- int, in <-chan int) {}
+```
+
 
 
 ### Closing channels
