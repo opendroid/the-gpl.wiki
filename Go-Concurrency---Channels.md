@@ -10,6 +10,8 @@
 Go uses, **Channels** as communication mechanisms used to pass data among go-routines.  A channel is created as: 
 ```go
  ch := make(chan int) // create a synchronous channel to pass ints
+ type ints chan<-int
+ integers := make(chan ints) // create a synchronous channel, of int channels
 ```
 
 Like `maps` a `channel` is a reference type. A zero value is nil. Two channels of same type are comparable using `==`, `true` if both reference same underlying data structure.
