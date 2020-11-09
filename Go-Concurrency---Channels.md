@@ -68,17 +68,18 @@ See [example of closing a channel](https://play.golang.org/p/cvS7zpn_jqS) and re
 ### Using ok Pattern
 Similar to maps, channel return ok as true if value is read from channel. And false, it is read from closed channel.
 ```go
-	for {
-		select {
-		case x, ok := <-ints:
-			if ok == true {
-				fmt.Printf("%d ", x)
-			} else {
-				fmt.Printf("\n2. readInts: Channel is closed.")
-				break readInts // channel closed, break out of `readInts:` block
-			}
+readInts:
+for {
+	select {
+	case x, ok := <-ints:
+		if ok == true {
+			fmt.Printf("%d ", x)
+		} else {
+			fmt.Printf("\n2. readInts: Channel is closed.")
+			break readInts // channel closed, break out of `readInts:` block
 		}
 	}
+}
 ```
 
 ### Closed channel returns zero-value immediately
