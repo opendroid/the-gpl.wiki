@@ -17,5 +17,6 @@ Feel free to add to this repo.
 
 ### Blogs
 * [Top 10 Go Mistakes](https://itnext.io/the-top-10-most-common-mistakes-ive-seen-in-go-projects-4b79d4f6cd65)
+* [Dave Cheney Blog](https://dave.cheney.net/)
 
 Happy learning
