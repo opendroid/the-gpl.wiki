@@ -15,4 +15,7 @@ Feel free to add to this repo.
 * [Build Web Application with Golang](https://astaxie.gitbooks.io/build-web-application-with-golang/en/)
 * [Go Bootcamp](https://www.softcover.io/read/88e295ad/GoBootcamp), by Matt Aimonetti
 
+### Blogs
+* [Top 10 Go Mistakes](https://itnext.io/the-top-10-most-common-mistakes-ive-seen-in-go-projects-4b79d4f6cd65)
+
 Happy learning
