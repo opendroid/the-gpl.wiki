@@ -131,13 +131,32 @@ The Go uses comment for documentation. A variant `godoc -http :8000` utility use
 Go documentation comments are for `package` and exported entities. The `doc comment` are always complete sentences, and first sentence
 is summary of name being declared. A good documentation need not be verbose. Go favors brevity and simplicity.
 
-### Web Documentation _godoc_
+#### Web Documentation _godoc_
 The _godoc_ tool serves cross linked web pages. In addition to comments it uses Examples to illustrate uses.
 `godoc -http :8000` will start a documentation server on localhost.
 
+### Query Packages _go list_
+The _go list_ reports information about available packages. It lists packages present in the workspace.
 
+```sh
+$ go list github.com/opendroid/the-gpl # List packages in the-gpl
+$ go list github.com/opendroid/the-gpl/... # List all packages in the-gpl
+$ go list ...json... # List all packages that match json name
+$ go list ... # All packages in go workspace
+```
+
+The command also provides metadata using `-json` flag. 
+```sh
+$ go list -json
+```
+
+The command uses `-f` flag to customize input using `text/template` style template language. 
+```sh
+$ go list -f '{{join .Deps "\n"}}' # Lists all dependancies line by line
+$ go list -f '{{join .Imports "\n"}}' # Lists all imports line by line
+$ go list -f '{{range $idx, $f :=  .Imports}} {{printf "%d: %s\n" $idx $f}}{{end}}'  # show imports as 0: .. 1: .. 2: ...
+```
 
 ## Blogs
 
 * [An Overview of Go's Tooling](https://www.alexedwards.net/blog/an-overview-of-go-tooling)
-
