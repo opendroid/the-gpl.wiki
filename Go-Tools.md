@@ -1,6 +1,6 @@
 # The Go Tool
 
-The go tool is a comprehensive package for downloading, querying,  formatting, building, testing and installing packages off Go code.
+The go tool is a comprehensive package for downloading, querying,  formatting, building, testing and installing packages of Go code.
 
 This sections describes some of the following `go tools` commands, described in `Chapter 10: Packages and Go Tool`:
 * go build
@@ -35,6 +35,21 @@ The commands are:
 	vet         report likely mistakes in packages
 ```
 
+# Imports
+A go program may `import` parts of a package, single package or multiple packages. The imports may be grouped by introducing blank lines..
+To avoid namespace confusion a go import may be _renamed_. 
+
+A blank import implements a compile-time mechanism where main program can import additional features by importing additional packages. eg:
+
+```go
+import (
+  "image"
+  "image/jpeg"
+  _ "image/png" // Registers PNG decoders. Similar to initCLI in this repo where we register extra functionlity.
+)
+```
+
 ### Goog Blogs
 
 * [An Overview of Go's Tooling](https://www.alexedwards.net/blog/an-overview-of-go-tooling)
+
