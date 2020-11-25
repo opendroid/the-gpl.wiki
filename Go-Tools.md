@@ -2,7 +2,7 @@
 
 The go tool is a comprehensive package for downloading, querying,  formatting, building, testing and installing packages off Go code.
 
-This sections describes some of the following `go tools` commands:
+This sections describes some of the following `go tools` commands, described in `Chapter 10: Packages and Go Tool`:
 * go build
 * go get
 * go doc
@@ -34,3 +34,7 @@ The commands are:
 	version     print Go version
 	vet         report likely mistakes in packages
 ```
+
+### Goog Blogs
+
+* [An Overview of Go's Tooling](https://www.alexedwards.net/blog/an-overview-of-go-tooling)
