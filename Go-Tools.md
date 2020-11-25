@@ -62,11 +62,11 @@ The commands are:
 	vet         report likely mistakes in packages
 ```
 
-### Environment
+### Environment _go env_
 A go workspace is a hierarchical directory structure defined in environment variable $GOPATH. Three main directories are:
 - $GOPATH/src: Contains all programs source code. May be individual git repos.
-- $GOPATH/pkg: Packages used in workspace. Downloaded by `go get` command.
-- $GOPATH/bin: Output of `go install` or binaries built by go get command.
+- $GOPATH/pkg: Packages installed in workspace. Downloaded by `go get` command.
+- $GOPATH/bin: Compiled output of `go install` or binaries built by go get command.
 
 All go shell variables can be viewed by `go env` command:
 ```sh
@@ -98,6 +98,9 @@ To import unsupported hosts specify protocol in import path eg:
 ```go
 import "example.org/repo.git/foo/bar" // Imports "bar" which is a .git style
 ```
+
+### Documentation _go doc_
+
 
 ### Goog Blogs
 
