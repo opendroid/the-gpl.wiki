@@ -22,7 +22,7 @@ import (
 1. Be descriptive and unambiguous where possible.
 1. Use singular forms. Notable exceptions: bytes, strings (to avoid conflict with go keywords)
 1. Avoid package name that have other connotations eg temp (temporary or temperature)
-1.  Consider how package.Method describes memebr.
+1.  Consider how `package.Method` describes a member.
 
 
 # The Go Tool
@@ -61,12 +61,35 @@ The commands are:
 	version     print Go version
 	vet         report likely mistakes in packages
 ```
-### go get
+
+### Environment
+A go workspace is a hierarchical directory structure defined in environment variable $GOPATH. Three main directories are:
+- $GOPATH/src: Contains all programs source code. May be individual git repos.
+- $GOPATH/pkg: Packages used in workspace. Downloaded by `go get` command.
+- $GOPATH/bin: Output of `go install` or binaries built by go get command.
+
+All go shell variables can be viewed by `go env` command:
+```sh
+# Few of go env variables.
+$ go env
+GOARCH="amd64"
+GOCACHE="/Users/guest/Library/Caches/go-build"
+GOMODCACHE="/Users/guest/gocode/pkg/mod"
+GOOS="darwin"
+GOPATH="/Users/guest/gocode"
+GOPROXY="https://proxy.golang.org,direct"
+GOROOT="/usr/local/Cellar/go/1.15.2/libexec"
+...
+```
+
+$GOROOT is another important variable that specifies root of Go distribution. That lists all standard packages libraries.
+
+### Download packages _go get_
 Use `go get` tool to download a single package or entire subtree or repository. Once it has downloaded the packages `go get` installs 
 the libraries and commands. 
 
 ```sh
-$ go get github.com/golang/lint/golint # Downloads and installs golint
+$ go get github.com/golang/lint/golint # Downloads and installs `golint`.
 ```
 
 It has builtin support for GitHub, BitBucket and Launchpad and can make request to version control systems. See `go help importpath`.  
