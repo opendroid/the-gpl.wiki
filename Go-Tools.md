@@ -5,6 +5,7 @@ This sections describes following go tools:
 * go list
 
 Complete list of go tool commands are:
+
 `% go
 Go is a tool for managing Go source code.
 ...
@@ -26,5 +27,4 @@ The commands are:
 	test        test packages
 	tool        run specified go tool
 	version     print Go version
-	vet         report likely mistakes in packages
-`
+	vet         report likely mistakes in packages`
