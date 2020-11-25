@@ -6,7 +6,8 @@ This sections describes following go tools:
 
 Complete list of go tool commands are:
 
-`% go
+`
+$ go
 Go is a tool for managing Go source code.
 ...
 The commands are:
