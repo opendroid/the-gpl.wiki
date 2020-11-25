@@ -1,3 +1,30 @@
+# Packages
+Go offers reuse through packages. The language provides workspace construct to compose large programs by composing it into packages.
+A package can be reused by using keyword `import`.
+
+## import
+A go program may `import` parts of a package, single package or multiple packages. The imports may be grouped by introducing blank lines..
+To avoid namespace confusion a go import may be _renamed_. 
+
+A blank import implements a compile-time mechanism where main program can import additional features by importing additional packages. eg:
+
+```go
+import (
+  "image"
+  "image/jpeg"
+  _ "image/png" // Registers PNG decoders. Similar to initCLI in this repo where we register extra functionlity.
+)
+```
+
+## Packages Best Practices
+
+1. Keep package name as short but not cryptic.
+1. Be descriptive and unambiguous where possible.
+1. Use singular forms. Notable exceptions: bytes, strings (to avoid conflict with go keywords)
+1. Avoid package name that have other connotations eg temp (temporary or temperature)
+1.  Consider how package.Method describes memebr.
+
+
 # The Go Tool
 
 The go tool is a comprehensive package for downloading, querying,  formatting, building, testing and installing packages of Go code.
@@ -34,19 +61,19 @@ The commands are:
 	version     print Go version
 	vet         report likely mistakes in packages
 ```
+### go get
+Use `go get` tool to download a single package or entire subtree or repository. Once it has downloaded the packages `go get` installs 
+the libraries and commands. 
 
-# Imports
-A go program may `import` parts of a package, single package or multiple packages. The imports may be grouped by introducing blank lines..
-To avoid namespace confusion a go import may be _renamed_. 
+```sh
+$ go get github.com/golang/lint/golint # Downloads and installs golint
+```
 
-A blank import implements a compile-time mechanism where main program can import additional features by importing additional packages. eg:
+It has builtin support for GitHub, BitBucket and Launchpad and can make request to version control systems. See `go help importpath`.  
+To import unsupported hosts specify protocol in import path eg:
 
 ```go
-import (
-  "image"
-  "image/jpeg"
-  _ "image/png" // Registers PNG decoders. Similar to initCLI in this repo where we register extra functionlity.
-)
+import "example.org/repo.git/foo/bar" // Imports "bar" which is a .git style
 ```
 
 ### Goog Blogs
