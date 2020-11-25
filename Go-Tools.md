@@ -135,7 +135,9 @@ is summary of name being declared. A good documentation need not be verbose. Go 
 The _godoc_ tool serves cross linked web pages. In addition to comments it uses Examples to illustrate uses.
 `godoc -http :8000` will start a documentation server on localhost.
 
-### Goog Blogs
+
+
+## Blogs
 
 * [An Overview of Go's Tooling](https://www.alexedwards.net/blog/an-overview-of-go-tooling)
 
