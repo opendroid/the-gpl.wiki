@@ -100,7 +100,40 @@ import "example.org/repo.git/foo/bar" // Imports "bar" which is a .git style
 ```
 
 ### Documentation _go doc_
+The _go doc_ commands prints declarations and doc comments of specified entity. eg
 
+```sh
+# Print sort package documentation
+$ go doc sort
+package sort // import "sort"
+
+Package sort provides primitives for sorting slices and user-defined
+collections.
+
+func Float64s(a []float64)
+func Float64sAreSorted(a []float64) bool
+func Ints(a []int)
+...
+
+# Print documentation for sort.Sort
+$ go doc sort.Sort
+package sort // import "sort"
+
+func Sort(data Interface)
+    Sort sorts data. It makes one call to data.Len to determine n, and
+    O(n*log(n)) calls to data.Less and data.Swap. The sort is not guaranteed to
+    be stable
+```
+
+The Go uses comment for documentation. A variant `godoc -http :8000` utility uses coded Examples to show how a API may be used.
+
+#### Go Comments
+Go documentation comments are for `package` and exported entities. The `doc comment` are always complete sentences, and first sentence
+is summary of name being declared. A good documentation need not be verbose. Go favors brevity and simplicity.
+
+### Web Documentation _godoc_
+The _godoc_ tool serves cross linked web pages. In addition to comments it uses Examples to illustrate uses.
+`godoc -http :8000` will start a documentation server on localhost.
 
 ### Goog Blogs
 
