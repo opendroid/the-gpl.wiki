@@ -27,4 +27,5 @@ The commands are:
 	test        test packages
 	tool        run specified go tool
 	version     print Go version
-	vet         report likely mistakes in packages```
+	vet         report likely mistakes in packages
+```
