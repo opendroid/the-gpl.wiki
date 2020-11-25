@@ -125,14 +125,14 @@ func Sort(data Interface)
     be stable
 ```
 
-The Go uses comment for documentation. A variant `godoc -http :8000` utility uses coded Examples to show how a API may be used.
+The Go uses comment for documentation.
 
 #### Go Comments
 Go documentation comments are for `package` and exported entities. The `doc comment` are always complete sentences, and first sentence
 is summary of name being declared. A good documentation need not be verbose. Go favors brevity and simplicity.
 
 #### Web Documentation _godoc_
-The _godoc_ tool serves cross linked web pages. In addition to comments it uses Examples to illustrate uses.
+The _godoc_ tool (variant of _go doc_) serves cross linked web pages. In addition to comments it uses Examples to illustrate uses.
 `godoc -http :8000` will start a documentation server on localhost.
 
 ### Query Packages _go list_
