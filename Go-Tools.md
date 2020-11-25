@@ -1,4 +1,8 @@
-This sections describes following go tools:
+# The Go Tool
+
+The go tool is a comprehensive package for downloading, querying,  formatting, building, testing and installing packages off Go code.
+
+This sections describes some of the following `go tools` commands:
 * go build
 * go get
 * go doc
@@ -9,7 +13,7 @@ Complete list of go tool commands are:
 ```
 $ go
 Go is a tool for managing Go source code.
-
+...
 The commands are:
 
 	bug         start a bug report
