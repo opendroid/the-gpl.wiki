@@ -38,9 +38,8 @@ func handler(w http.ResponseWriter, r *http.Request) {
   _ := json.NewDecoder(r).decode(&data) // Receive the data. Ignore error
 
   // Send data
-  data := struct{}{}. // Dummy data to send
   w.Header().Set("Content-Type", "application/json") // Set content-type
-  _= json.NewEncoder(w).Encode(data) // Stream the data. Ignore error
+  _= json.NewEncoder(w).Encode(data) // Echo the data back. Ignore error
 }
 ```
 
