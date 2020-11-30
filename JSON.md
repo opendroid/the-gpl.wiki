@@ -28,7 +28,8 @@ This provides mechanisms to convert from a Go data struct to JSON or visa-versa.
 1. [Go play with json.Unmarshal.](https://play.golang.org/p/bRLzJl9Ii9P)
 
 ### Encoder and Decoder
-A stream API is provided by `json.Encoder()` and `json.Decoder()` stream interface APIs. This is more efficient when we want to send JSON data to a Writer interface or receive on a reader interface. For example receiving data from a http.Request or sending in http.ResponseWriter interfaces.
+The methods `json.Encoder()` and `json.Decoder()` provide stream APIs. These are efficient when we want to send JSON data to a Writer interface or read from a reader interface. For example, receiving data from a http.Request or sending in http.ResponseWriter interfaces.
+See example:
 
 ```go
 // handler sends JSON data to a http.ResponseWriter
