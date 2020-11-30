@@ -33,7 +33,7 @@ A stream API is provided by `json.Encoder()` and `json.Decoder()` stream interfa
 ```go
 // handler sends JSON data to a http.ResponseWriter
 func handler(w http.ResponseWriter, r *http.Request) {
-  // Receive JSON
+  // Receive JSON. Do check if content is indeed "application/json" type
   var data struct{}{}
   _ := json.NewDecoder(r).decode(&data) // Receive the data. Ignore error
 
