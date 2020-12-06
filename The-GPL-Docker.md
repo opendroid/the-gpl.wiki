@@ -9,7 +9,7 @@ These are build it two ways:
 
 # Docker: GCP Cloud Build
 The git repo is configured to trigger Cloud Build when `git push origin master` is executed. The build steps
-are outlines in [cloudbuild.yaml](cloudbuild.yaml). It works along with [Dockerfile](Dockerfile).
+are outlines in [cloudbuild.yaml](https://github.com/opendroid/the-gpl/blob/master/cloudbuild.yaml). It works along with [Dockerfile](https://github.com/opendroid/the-gpl/blob/master/Dockerfile).
 
 The `cloudbuild.yaml` and `Dockerfile` is used by Google Cloud Build to create container 
 image tag and stores it to `gcr.io/the-gpl/book`.
