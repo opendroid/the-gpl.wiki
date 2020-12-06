@@ -27,7 +27,7 @@ import (
 
 # The Go Tool
 
-The go tool is a comprehensive package for downloading, querying,  formatting, building, testing and installing packages of Go code.
+The [Command go](https://golang.org/cmd/go/) is a comprehensive package for downloading, querying,  formatting, building, testing and installing packages of Go code.
 
 This sections describes some of the following `go tools` commands, described in `Chapter 10: Packages and Go Tool`:
 * go build
@@ -157,6 +157,7 @@ $ go list -f '{{join .Imports "\n"}}' # Lists all imports line by line
 $ go list -f '{{range $idx, $f :=  .Imports}} {{printf "%d: %s\n" $idx $f}}{{end}}'  # show imports as 0: .. 1: .. 2: ...
 ```
 
-## Blogs
-
+## References
+* [Command go](https://golang.org/cmd/go/)
 * [An Overview of Go's Tooling](https://www.alexedwards.net/blog/an-overview-of-go-tooling)
+* [Go Modules](https://github.com/golang/go/wiki/Modules)
