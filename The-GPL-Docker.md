@@ -7,7 +7,7 @@ These are build it two ways:
 1. Using GCP cloud build as part of CICD pipeline. 
 2. From Mac command line
 
-# Docker: GCP Cloud Build
+## Docker: GCP Cloud Build
 The git repo is configured to trigger Cloud Build when `git push origin master` is executed. The build steps
 are outlines in [cloudbuild.yaml](https://github.com/opendroid/the-gpl/blob/master/cloudbuild.yaml). It works along with [Dockerfile](https://github.com/opendroid/the-gpl/blob/master/Dockerfile).
 
