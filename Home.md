@@ -29,4 +29,11 @@ Feel free to add to this repo.
 * [Go Code Review Comments](https://github.com/golang/go/wiki/CodeReviewComments)
 * [Uber Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md)
 
+### Misc. Links 
+
+* [Golang Setup](https://www.callicoder.com/golang-installation-setup-gopat**h-workspace/)
+* [GCP cloud containers](https://cloud.google.com/run/docs/quickstarts/build-and-deploy?_ga=2.91290522.-1679093051.1593441137).
+* [Tool builder: gcr.io/cloud-builders/go](https://github.com/GoogleCloudPlatform/cloud-builders/tree/master/go)
+* [Building Docker Containers for Go Applications](https://www.callicoder.com/docker-golang-image-container-example/)
+ 
 Happy learning
