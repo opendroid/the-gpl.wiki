@@ -92,11 +92,29 @@ the libraries and commands.
 $ go get github.com/golang/lint/golint # Downloads and installs `golint`.
 ```
 
-It has builtin support for GitHub, BitBucket and Launchpad and can make request to version control systems. See `go help importpath`.  
-To import unsupported hosts specify protocol in import path eg:
+It has builtin support for GitHub, BitBucket and Launchpad and can make request to version control systems. 
+See `go help importpath`. To import unsupported hosts specify protocol in import path eg:
 
 ```go
 import "example.org/repo.git/foo/bar" // Imports "bar" which is a .git style
+```
+#### Managing Modules
+A module is a collection of related Go packages that are versioned together as a single unit. 
+The go modules are installed in `$GOPATH/pkg/mod` directory when we run `go install` or `go test ./...`
+commands. Some handy commands are (_run these in top go module directory_): 
+
+```shell script
+go mod init # Default
+go mod init github.com/opendroid/the-gpl # Alternate way
+go mod tidy # do before release
+go mod vendor # Optional creates a vendor directory
+go clean -modcache # Clean up packages cache
+
+# Manually getting go modules:
+go get github.com/stretchr/testify/assert
+go get cloud.google.com/go/dialogflow/apiv2
+go get google.golang.org/genproto/googleapis/cloud/dialogflow/v2
+go get google.golang.org/api/option
 ```
 
 ### Documentation _go doc_
