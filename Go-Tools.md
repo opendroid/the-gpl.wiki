@@ -109,12 +109,15 @@ go mod init github.com/opendroid/the-gpl # Alternate way
 go mod tidy # do before release
 go mod vendor # Optional creates a vendor directory
 go clean -modcache # Clean up packages cache
+go list -u -m all # List all major/minor upgrades available
+got get -u ./... # Upgrade all modules
 
 # Manually getting go modules:
 go get github.com/stretchr/testify/assert
 go get cloud.google.com/go/dialogflow/apiv2
 go get google.golang.org/genproto/googleapis/cloud/dialogflow/v2
 go get google.golang.org/api/option
+
 ```
 
 ### Documentation _go doc_
