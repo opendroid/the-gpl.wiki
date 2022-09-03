@@ -152,9 +152,18 @@ The Go uses comment for documentation.
 Go documentation comments are for `package` and exported entities. The `doc comment` are always complete sentences, and first sentence
 is summary of name being declared. A good documentation need not be verbose. Go favors brevity and simplicity.
 
-#### Web Documentation _godoc_
-The _godoc_ tool (variant of _go doc_) serves cross linked web pages. In addition to comments it uses Examples to illustrate uses.
-`godoc -http :8000` will start a documentation server on localhost.
+#### Web Documentation _pkgsite_
+The _pkgsite_ tool (replacement of _godoc_) serves cross linked web pages. In addition to comments it uses Examples to illustrate uses.
+```sh
+# Install the package:
+go install golang.org/x/pkgsite/cmd/pkgsite@latest
+# runt he command
+pkgsite -http=localhost:6060 #will start a documentation server on localhost.
+```
+
+Too see a package go to `http://localhost:6060/github.com/opendroid/coding/go_pipelines`
+
+**Note** that _godoc_ is deprecated.
 
 ### Query Packages _go list_
 The _go list_ reports information about available packages. It lists packages present in the workspace.
