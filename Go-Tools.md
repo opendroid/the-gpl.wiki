@@ -153,7 +153,7 @@ Go documentation comments are for `package` and exported entities. The `doc comm
 is summary of name being declared. A good documentation need not be verbose. Go favors brevity and simplicity.
 
 #### Web Documentation _pkgsite_
-The _pkgsite_ tool (replacement of _godoc_) serves cross linked web pages. In addition to comments it uses Examples to illustrate uses.
+The _pkgsite_ tool (replacement of _godoc_) serves cross linked web pages. In addition to [Go Doc Comments](https://tip.golang.org/doc/comment) it uses Examples to illustrate uses.
 ```sh
 # Install the package:
 go install golang.org/x/pkgsite/cmd/pkgsite@latest
@@ -163,7 +163,7 @@ pkgsite -http=localhost:6060 #will start a documentation server on localhost.
 
 Too see a package go to `http://localhost:6060/github.com/opendroid/coding/go_pipelines`
 
-**Note** that _godoc_ is deprecated.
+**Note** that _godoc_ is [deprecated](https://github.com/golang/go/issues/49212).
 
 ### Query Packages _go list_
 The _go list_ reports information about available packages. It lists packages present in the workspace.
