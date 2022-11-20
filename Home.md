@@ -28,6 +28,7 @@ Feel free to add to this repo.
 * [Effective Go](https://golang.org/doc/effective_go.html)
 * [Go Code Review Comments](https://github.com/golang/go/wiki/CodeReviewComments)
 * [Uber Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md)
+* [Google Go Styleguide](https://google.github.io/styleguide/go/)
 
 ### Misc. Links 
 
