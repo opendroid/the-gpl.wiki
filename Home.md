@@ -1,40 +1,42 @@
-# Go
-The GO Programming is a modern 21st century language for the cloud. It is THE cloud programming language, with a **cultural agenda for radical simplicity**. Its goals are to be:
+# the-gpl wiki
 
-1. Expressive
-2. Efficient in compilation and execution
-3. Effective in writing reliable and robust programs.
+Companion documentation for [opendroid/the-gpl](https://github.com/opendroid/the-gpl) — a Go learning repository built around exercises from *[The Go Programming Language](https://www.gopl.io/)* (Donovan & Kernighan), extended with a Claude-powered AI tutor and a small collection of CLI/HTTP demos. Live at **https://the-gpl.com** (Cloud Run).
 
-Feel free to add to this repo.
+## Repository documentation
 
-***
-![The Go Programming Language](https://images-na.ssl-images-amazon.com/images/I/41aSIiETPPL._SX402_BO1,204,203,200_.jpg)
+| Page | Covers |
+|---|---|
+| [Architecture](Architecture) | High-level design, `clients.Gateway`, request flow, diagrams |
+| [Repository Structure](Repository-Structure) | Every top-level directory and why it exists |
+| [CLI Reference](CLI-Reference) | All 15 `the-gpl` subcommands, flags, examples |
+| [External Integrations](External-Integrations) | Anthropic, Dialogflow, Google Cloud, Cloud Run, Docker, CI |
+| [Configuration](Configuration) | Environment variables, flags, secrets, defaults |
+| [Development](Development) | Local setup, build, test, lint, generate, run |
+| [Testing](Testing) | Unit tests, mocks, network-restricted tests |
+| [Deployment](Deployment) | Cloud Run, Docker, Docker Hub |
+
+Each chapter directory (`chapter1/` … `chapter9/`) also has its own `README.md` in the repo with exercise-level detail — the wiki links to these rather than duplicating them.
+
+## Go language notes
+
+General-purpose notes and Playground links from working through the book, independent of this repo's code — kept as reference material:
+
+- [Arrays](Arrays) · [Slices](Slices) · [Maps](Maps) · [Structs](Structs) · [Methods](Methods) · [Functions](Functions)
+- [Go Concurrency — Channels](Go-Concurrency---Channels)
+- [JSON](JSON)
+- [Go Tools](Go-Tools)
 
 ## References
 
-### Free Books
-* [The Little Go Book](https://openmymind.net/The-Little-Go-Book/), by Carl Seguin
-* [Build Web Application with Golang](https://astaxie.gitbooks.io/build-web-application-with-golang/en/)
-* [Go Bootcamp](https://www.softcover.io/read/88e295ad/GoBootcamp), by Matt Aimonetti
-* [The GPL Solutions](https://xingdl2007.gitbooks.io/gopl-soljutions/content/chapter-1-tutorial.html)
+### Free books
+- [The Little Go Book](https://openmymind.net/The-Little-Go-Book/), by Carl Seguin
+- [Build Web Application with Golang](https://astaxie.gitbooks.io/build-web-application-with-golang/en/)
+- [Go Bootcamp](https://www.softcover.io/read/88e295ad/GoBootcamp), by Matt Aimonetti
 
-### Blogs
-* [Top 10 Go Mistakes](https://itnext.io/the-top-10-most-common-mistakes-ive-seen-in-go-projects-4b79d4f6cd65)
-* [Dave Cheney Blog](https://dave.cheney.net/)
-* [How to Write Go Code](https://golang.org/doc/code.html#ImportingLocal) explains go modules
-* [Package Management With Go Modules: The Pragmatic Guide](https://medium.com/@adiach3nko/package-management-with-go-modules-the-pragmatic-guide-c831b4eaaf31)
+### Best practices
+- [Effective Go](https://golang.org/doc/effective_go.html)
+- [Go Code Review Comments](https://github.com/golang/go/wiki/CodeReviewComments)
+- [Uber Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md)
+- [Google Go Styleguide](https://google.github.io/styleguide/go/)
 
-### Best Practices
-* [Effective Go](https://golang.org/doc/effective_go.html)
-* [Go Code Review Comments](https://github.com/golang/go/wiki/CodeReviewComments)
-* [Uber Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md)
-* [Google Go Styleguide](https://google.github.io/styleguide/go/)
-
-### Misc. Links 
-
-* [Golang Setup](https://www.callicoder.com/golang-installation-setup-gopat**h-workspace/)
-* [GCP cloud containers](https://cloud.google.com/run/docs/quickstarts/build-and-deploy?_ga=2.91290522.-1679093051.1593441137).
-* [Tool builder: gcr.io/cloud-builders/go](https://github.com/GoogleCloudPlatform/cloud-builders/tree/master/go)
-* [Building Docker Containers for Go Applications](https://www.callicoder.com/docker-golang-image-container-example/)
- 
-Happy learning
+Happy learning.
