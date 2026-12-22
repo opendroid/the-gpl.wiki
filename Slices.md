@@ -1,11 +1,13 @@
 # Go Slices
 
-Slice is lightweight data-structure that provides access to sub-sequence of underlying array. It is defined as `[]T` for element of type `T`. Multiple slices can have same underlying array. It has three elements:
-* Pointer to first element (not necessarily first element of underlying array)
-* Length of number if elements in slice
-* Capacity of number of elements a slice can hold. 
+A slice is a lightweight view of part of an underlying array. Its type is `[]T` for elements of type `T`, and several slices can share one array. A slice has three parts:
+* A pointer to its first element, which need not be the array's first element
+* Its length: the number of elements in the slice
+* Its capacity: the number of elements from its start to the end of the array
 
-Typically `toSlice = append(toSlice, first, second, anotherSlice...)` MAY copy underlying array to a new one with increase capacity, if it runs off space. **Note** that the returned `toSlice` may be different data structure than passed to append. For safety, unlike arrays, slices are NOT comparable. It means that we can-not apply `==` or `!=` operators and can-not use them as map keys. However, to use `[]string` slices as keys you can transform slices to a key type (e.g. string or struct) such that `transform(slice) == transform(key)`.
+`s = append(s, a, b)` adds elements, and `s = append(s, other...)` adds all of another slice; one call can't mix the two forms. When the array has no room left, `append` copies the elements to a new, larger array, so the slice it returns may point somewhere else. Always assign the result back.
+
+Unlike arrays, slices are **not** comparable: `==` and `!=` work only against `nil`, and a slice can't be a map key. To compare two slices, use `slices.Equal` (Go 1.21). To key a map by a slice, turn it into a comparable value first, such as a string or an array.
 
 ## Example
 
@@ -28,8 +30,8 @@ Notice that:
 1. Slices `planets` and `inner` have same pointer address.
 1. Array has same `len()` and `cap()`
 
-## Passed as reference
-Note that [slices are passed as a reference](https://play.golang.org/p/wYlisi7smtm) in `Go`. However note the `s = append(s, item)` usage returns a slice.
+## Passing slices to functions
+A slice is passed by value, but the value is only its header: pointer, length and capacity. So a function that receives a slice [sees and can change the caller's elements](https://play.golang.org/p/wYlisi7smtm). It can't change the caller's length: if it appends, the caller doesn't see the new elements unless the function returns the new slice.
 
 ## Strings and Byte arrays
-Since strings are immutable in golang. To do operations on a string, it may first be converted to a []byte slice. Here is an example that picks anagrams in a array of words. [See playground](https://play.golang.org/p/zR4tsDPtRnT)
+Strings in Go are immutable. To change a string's bytes, convert it to a `[]byte`, which copies it. Here is an example that picks anagrams in a array of words. [See playground](https://play.golang.org/p/zR4tsDPtRnT)

@@ -1,15 +1,15 @@
 # Go Arrays
 
-An array is **fixed-length** sequence of zero of more elements of a particular type. Some salient features:
+An array is a **fixed-length** sequence of zero or more elements of one type. Some features:
 1. It is of fixed length. 
-1. Two same length arrays can be assigned, compared (`==` and `!=`) if underlying types are comparable. 
-1. Since arrays are comparable they can be used as keys in maps.
-1. Arrays are passed by copy **NOT** by reference as in C. Check if these are efficient for your use-cases.
-1. Arrays can not be declared constants, as they are evaluated during runtime not compile time.
+1. Two arrays of the same type (same length and element type) can be assigned, and compared with `==` and `!=` if the element type is comparable.
+1. An array of comparable elements can be a map key.
+1. Arrays are passed and assigned by copying every element, **not** by reference as in C. For a large array, pass a pointer or a slice.
+1. An array can't be a constant: Go constants are only booleans, numbers and strings.
 
 ## Language Constructs
 
-You can declare arrays as known sized elements. By Go convention, they are all initialized with zero element type.
+Declare an array with its length. Every element starts as its type's zero value.
 
 ```go
 var planetGroup, innerPlanets [4]string // Arrays with 4 planets each.

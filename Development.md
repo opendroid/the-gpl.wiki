@@ -4,93 +4,97 @@
 
 ```bash
 git clone https://github.com/opendroid/the-gpl.git
-cd the-gpl
-cp .env.example .env   # fill in ANTHROPIC_API_KEY
-export $(cat .env | xargs)
 ```
 
-Requires Go 1.26 (`go.mod`'s `go 1.26.0` directive).
+```bash
+cd the-gpl && cp .env.example .env
+```
+
+Put your key in `.env`, then export it:
+
+```bash
+set -a; . ./.env; set +a
+```
+
+The module needs Go 1.27.5 or later: `go.mod` says `go 1.27.5`. That line is a security floor, because earlier 1.27 releases have standard-library CVEs this code reaches. With an older Go installed, the `go` command downloads 1.27.5 by itself, unless `GOTOOLCHAIN=local` is set.
 
 ## Build
 
 ```bash
-go build ./...              # build everything, verify it compiles
-make build                  # build the the-gpl binary into $GOBIN
-go install .                # or: make install
+go build ./...     # check that everything compiles
+go install .       # install the-gpl into $GOBIN (or: make install)
+make build         # build the binary into $GOBIN
 ```
+
+## Run
+
+```bash
+the-gpl --help
+the-gpl server --port=8080            # from the root of the clone
+go run . tutor --q="What is a nil map?"
+```
+
+The server reads `public/` from the working directory. To start it from elsewhere, set `GPL_PATH`; see [CLI Reference](CLI-Reference#server-the-website).
 
 ## Test
 
 ```bash
-go test ./...                # run all tests
-make test                    # same, via Makefile
-go test ./clients/... -v     # a single package, verbose
+go test ./...            # everything, drills and /modern examples included
+go test -race ./...      # with the race detector
+go test ./clients -v     # one package
 ```
 
-Some tests require live network access or real GCP credentials and are either skipped unconditionally (`t.Skip(...)` — e.g. `clients/dialogflow_test.go`'s `TestNewDialogflowClient`) or will fail in network-restricted environments (chapter1/channels, chapter4, chapter5 fetch real external sites). See [Testing](Testing) for details.
+See [Testing](Testing) for what the suites cover.
 
-## Format
-
-```bash
-gofmt -l .        # list files needing formatting (empty output = clean)
-gofmt -w .        # actually format
-make fmt          # same as gofmt -l .
-```
-
-## Vet
+## Format and vet
 
 ```bash
-go vet ./...
-make vet
+gofmt -l .     # list unformatted files; empty output means clean (make fmt)
+gofmt -w .     # format them
+go vet ./...   # (make vet)
 ```
 
 ## Lint
 
 ```bash
-golangci-lint run --new-from-rev=origin/master   # matches CI's scoping
-make lint
+GOTOOLCHAIN=local go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest run ./...
 ```
 
-CI installs golangci-lint fresh via `go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest` rather than a pinned binary — public golangci-lint releases can lag behind very new Go versions, and building from source against the active Go toolchain avoids version-mismatch errors. Locally, prefer the same approach if your installed `golangci-lint` predates Go 1.26.
+Keep `GOTOOLCHAIN=local`, and have Go 1.27.5 or later installed. Without it, `go run ...@latest` builds golangci-lint with the older Go that golangci-lint's own `go.mod` names, and golangci-lint then refuses to lint this module. `make lint` runs whatever `golangci-lint` is on your PATH, and fails the same way if that binary was built with a Go older than 1.27. CI uses the `go run` form.
 
-## Generate (mocks)
+## Generate mocks
 
-Mocks live in `mocks/clients/`, generated from the interfaces in `clients/anthropic.go` and `clients/dialogflow.go` via `//go:generate` directives:
+Mocks for `AnthropicClient` and `DialogflowBot` are generated into `mocks/clients/` by `go.uber.org/mock`. `mockgen` is a `tool` in `go.mod`, so there's nothing to install:
 
 ```bash
-go install github.com/golang/mock/mockgen@v1.6.0
-go generate ./clients/...
+go generate ./clients
 ```
 
-Regenerate after changing `AnthropicClient` or `DialogflowBot`'s method signatures. See [Testing](Testing) for how the mocks are used.
+Regenerate after changing either interface. See [Testing](Testing).
 
-## Run
+## Update drill outputs
+
+After a Go upgrade, or when you change a drill:
 
 ```bash
-the-gpl --help                       # list all commands
-the-gpl server --port=8080           # start the HTTP server
-the-gpl tutor --q="What is a goroutine?"
+go test ./drills -update
 ```
 
-Full command list: [CLI Reference](CLI-Reference).
+This rewrites each drill's output file. Read the diff before committing. See [Site Content](Site-Content#drills).
 
-## Debug
+## Logging
 
-- `go run main.go <command> --flags` — run without building a binary first.
-- `slog` is the structured logger used throughout `serve/web` and newer code (`log/slog`); `.golangci.yml`'s `forbidigo` rule forbids `log.Printf`/`log.Println` to keep this consistent — use `log/slog` in new code.
-- For the Dialogflow bot, `chatWithBot` logs each step (`ExecCmd: ...`) via the package-level `*log.Logger`.
+`main.go` sets a JSON `log/slog` logger as the default. Use `log/slog` in new code: the lint config forbids `log.Printf` and `log.Println`.
 
-## Release / deploy
-
-See [Deployment](Deployment) for Docker and Cloud Run steps.
-
-## Check everything at once
+## All checks at once
 
 ```bash
-make check   # fmt + vet + lint + test
+make check   # fmt, vet, lint, test
 ```
+
+`make check` stops at the lint step if your golangci-lint binary was built with a Go older than 1.27; see [Lint](#lint).
 
 ## Next
 
-- [Testing](Testing) — mocks, network-restricted tests, coverage
-- [Deployment](Deployment) — building and shipping the Docker image
+- [Testing](Testing): what the tests cover
+- [Deployment](Deployment): building and shipping the image

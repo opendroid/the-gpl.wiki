@@ -12,7 +12,7 @@ A blank import implements a compile-time mechanism where main program can import
 import (
   "image"
   "image/jpeg"
-  _ "image/png" // Registers PNG decoders. Similar to initCLI in this repo where we register extra functionlity.
+  _ "image/png" // registers the PNG decoder with package image
 )
 ```
 
@@ -27,7 +27,7 @@ import (
 
 # The Go Tool
 
-The [Command go](https://golang.org/cmd/go/) is a comprehensive package for downloading, querying,  formatting, building, testing and installing packages of Go code.
+The [go command](https://pkg.go.dev/cmd/go) downloads, queries, formats, builds, tests and installs Go code.
 
 This sections describes some of the following `go tools` commands, described in `Chapter 10: Packages and Go Tool`:
 * go build
@@ -35,10 +35,10 @@ This sections describes some of the following `go tools` commands, described in 
 * go doc
 * go list
 
-Complete list of go tool commands are:
+The full list of commands, from `go help` in Go 1.27.5:
 
 ```
-$ go
+$ go help
 Go is a tool for managing Go source code.
 ...
 The commands are:
@@ -48,7 +48,7 @@ The commands are:
 	clean       remove object files and cached files
 	doc         show documentation for package or symbol
 	env         print Go environment information
-	fix         update packages to use new APIs
+	fix         apply fixes suggested by static checkers
 	fmt         gofmt (reformat) package sources
 	generate    generate Go files by processing source
 	get         add dependencies to current module and install them
@@ -56,68 +56,55 @@ The commands are:
 	list        list packages or modules
 	mod         module maintenance
 	run         compile and run Go program
+	telemetry   manage telemetry data and settings
 	test        test packages
 	tool        run specified go tool
 	version     print Go version
 	vet         report likely mistakes in packages
+	work        workspace maintenance
 ```
 
 ### Environment _go env_
-A go workspace is a hierarchical directory structure defined in environment variable $GOPATH. Three main directories are:
-- $GOPATH/src: Contains all programs source code. May be individual git repos.
-- $GOPATH/pkg: Packages installed in workspace. Downloaded by `go get` command.
-- $GOPATH/bin: Compiled output of `go install` or binaries built by go get command.
+Go code lives in **modules**: a directory tree with a `go.mod` file at its root, which names the module and the modules it needs. Modules have been the default since Go 1.16. The old GOPATH workspace, with every project under `$GOPATH/src`, is the mode the book describes; you don't need it now. GOPATH still holds two things:
+- `$GOPATH/pkg/mod`: the module cache, where downloaded dependencies are kept.
+- `$GOPATH/bin`: where `go install` puts commands, unless `GOBIN` is set.
 
-All go shell variables can be viewed by `go env` command:
+`go env` prints every Go setting, or the ones you name:
 ```sh
-# Few of go env variables.
-$ go env
-GOARCH="amd64"
-GOCACHE="/Users/guest/Library/Caches/go-build"
-GOMODCACHE="/Users/guest/gocode/pkg/mod"
-GOOS="darwin"
-GOPATH="/Users/guest/gocode"
-GOPROXY="https://proxy.golang.org,direct"
-GOROOT="/usr/local/Cellar/go/1.15.2/libexec"
-...
+go env GOPATH GOMODCACHE GOPROXY GOTOOLCHAIN
 ```
 
-$GOROOT is another important variable that specifies root of Go distribution. That lists all standard packages libraries.
+`GOROOT` is where the Go distribution and its standard library are installed. `GOTOOLCHAIN` decides what happens when a module needs a newer Go than the one installed: by default the `go` command downloads that version.
 
-### Download packages _go get_
-Use `go get` tool to download a single package or entire subtree or repository. Once it has downloaded the packages `go get` installs 
-the libraries and commands. 
+### Dependencies and commands: _go get_ and _go install_
+`go get` adds, upgrades or removes a module's dependencies in `go.mod`. It no longer builds or installs anything; it did in the book's time.
 
 ```sh
-$ go get github.com/golang/lint/golint # Downloads and installs `golint`.
+go get github.com/stretchr/testify@latest   # add or upgrade a dependency
+go get example.com/old@none                 # remove one
 ```
 
-It has builtin support for GitHub, BitBucket and Launchpad and can make request to version control systems. 
-See `go help importpath`. To import unsupported hosts specify protocol in import path eg:
+To install a command, use `go install` with a version. It ignores the current module:
 
-```go
-import "example.org/repo.git/foo/bar" // Imports "bar" which is a .git style
+```sh
+go install golang.org/x/tools/cmd/goimports@latest
 ```
+
+A tool a module's developers need, such as a code generator, can be recorded in `go.mod` with `go get -tool` and run with `go tool`. This repo runs `mockgen` that way: `go tool mockgen`.
+
+`golint`, which older guides install, is deprecated and frozen. Use `go vet`, plus [staticcheck](https://staticcheck.dev) or [golangci-lint](https://golangci-lint.run).
+
 #### Managing Modules
-A module is a collection of related Go packages that are versioned together as a single unit. 
-The go modules are installed in `$GOPATH/pkg/mod` directory when we run `go install` or `go test ./...`
-commands. Some handy commands are (_run these in top go module directory_): 
+A module is a collection of related Go packages, versioned together as one unit. Dependencies are downloaded to the module cache, `$GOPATH/pkg/mod`, when a build needs them. Some handy commands, run in the module's root directory:
 
 ```shell script
-go mod init # Default
-go mod init github.com/opendroid/the-gpl # Alternate way
+go mod init github.com/opendroid/the-gpl # start a module
 go mod tidy # do before release
 go mod vendor # Optional creates a vendor directory
 go clean -modcache # Clean up packages cache
-go mod graph # list all depenedancies
-
-# Manually getting go modules:
-go get github.com/stretchr/testify/assert
-go get cloud.google.com/go/dialogflow/apiv2
-go get google.golang.org/genproto/googleapis/cloud/dialogflow/v2
-go get google.golang.org/api/option
-go list -u -m all # List all major/minor upgrades available
-go get -u ./... # Upgrade all modules
+go mod graph # list all dependencies
+go list -u -m all # list available upgrades (minor and patch)
+go get -u ./... # upgrade the dependencies of every package in the module
 ```
 
 ### Documentation _go doc_
@@ -153,26 +140,26 @@ Go documentation comments are for `package` and exported entities. The `doc comm
 is summary of name being declared. A good documentation need not be verbose. Go favors brevity and simplicity.
 
 #### Web Documentation _pkgsite_
-The _pkgsite_ tool (replacement of _godoc_) serves cross linked web pages. In addition to [Go Doc Comments](https://tip.golang.org/doc/comment) it uses Examples to illustrate uses.
+`go doc -http` serves the same documentation as web pages, for the current package. The _pkgsite_ tool, which replaced _godoc_ and runs pkg.go.dev, serves a whole module's cross-linked pages. In addition to [Go Doc Comments](https://tip.golang.org/doc/comment) it uses Examples to illustrate uses.
 ```sh
 # Install the package:
 go install golang.org/x/pkgsite/cmd/pkgsite@latest
 # runt he command
-pkgsite -http=localhost:6060 #will start a documentation server on localhost.
+pkgsite -http=localhost:6060 # start a documentation server on localhost
 ```
 
-Too see a package go to `http://localhost:6060/github.com/opendroid/coding/go_pipelines`
+Run it in a module's root, then open a package, such as `http://localhost:6060/github.com/opendroid/the-gpl/chapter6`.
 
 **Note** that _godoc_ is [deprecated](https://github.com/golang/go/issues/49212).
 
 ### Query Packages _go list_
-The _go list_ reports information about available packages. It lists packages present in the workspace.
+_go list_ reports information about packages.
 
 ```sh
-$ go list github.com/opendroid/the-gpl # List packages in the-gpl
-$ go list github.com/opendroid/the-gpl/... # List all packages in the-gpl
-$ go list ...json... # List all packages that match json name
-$ go list ... # All packages in go workspace
+$ go list github.com/opendroid/the-gpl # the module's root package
+$ go list github.com/opendroid/the-gpl/... # every package in the module
+$ go list std # every package in the standard library
+$ go list all # every package the module's packages import, directly or not
 ```
 
 The command also provides metadata using `-json` flag. 
@@ -180,14 +167,14 @@ The command also provides metadata using `-json` flag.
 $ go list -json
 ```
 
-The command uses `-f` flag to customize input using `text/template` style template language. 
+The `-f` flag formats each package's output with a `text/template` template.
 ```sh
-$ go list -f '{{join .Deps "\n"}}' # Lists all dependancies line by line
+$ go list -f '{{join .Deps "\n"}}' # every package it depends on, one per line
 $ go list -f '{{join .Imports "\n"}}' # Lists all imports line by line
 $ go list -f '{{range $idx, $f :=  .Imports}} {{printf "%d: %s\n" $idx $f}}{{end}}'  # show imports as 0: .. 1: .. 2: ...
 ```
 
 ## References
-* [Command go](https://golang.org/cmd/go/)
+* [Command go](https://pkg.go.dev/cmd/go)
 * [An Overview of Go's Tooling](https://www.alexedwards.net/blog/an-overview-of-go-tooling)
-* [Go Modules](https://github.com/golang/go/wiki/Modules)
+* [Go Modules Reference](https://go.dev/ref/mod)

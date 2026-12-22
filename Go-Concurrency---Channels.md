@@ -1,50 +1,50 @@
 # Introduction
 
-**Go-routine** is a concurrently executing activity. Golang supports two styles of concurrent programming:
-1. CSP (Communicating Sequential Process) concurrency model, in which values are passed between between go-routines (using channels) but variables are confined to single activity.
-1. Shared Memory Multithreading: in which shared memories is used using mutex primitives.
+A **goroutine** is a concurrently executing activity. Go supports two styles of concurrent programming:
+1. CSP (Communicating Sequential Processes): goroutines pass values to each other over channels, and each variable is confined to one goroutine.
+1. Shared-memory multithreading: goroutines share variables and guard them with locks such as `sync.Mutex`.
 
 
 ## Channels
 
-Go uses, **Channels** as communication mechanisms used to pass data among go-routines.  A channel is created as: 
+**Channels** are how goroutines pass data to each other. Create one with `make`:
 ```go
  ch := make(chan int) // create a synchronous channel to pass ints
  type ints chan<-int
  integers := make(chan ints) // create a synchronous channel, of int channels
 ```
 
-Like `maps` a `channel` is a reference type. A zero value is nil. Two channels of same type are comparable using `==`, `true` if both reference same underlying data structure.
+Like a map, a channel is a reference to a runtime structure. Its zero value is `nil`. Two channels of the same type can be compared with `==`, which is `true` if both refer to the same channel.
 
 Channels support three operations:
 1. **send** `ch <- value` sends a value to channel, ch
-1. **receive** `value = <- ch` receives a value from channel, ch
+1. **receive** `value = <-ch` receives a value from channel `ch`
 1. `close(ch)`, closes a channel:
   * a send on closed channel will cause panic and 
-  * a receive on closed channel will fetch unread data and then immediately return zero-value if empty
+  * a receive on a closed channel returns any values still buffered, then returns the zero value at once
 
 ### Unbuffered or synchronous channels
 
-Create unbuffered channel by using 0 in capacity argument of make. A **Send** operation on a unbuffered channel blocks the sending go-routine until data is read from the channel, [Playground example](https://play.golang.org/p/vR7joIGicW3). 
+`make(chan int)` and `make(chan int, 0)` both make an unbuffered channel. A **send** on an unbuffered channel blocks the sending goroutine until another goroutine receives the value, [Playground example](https://play.golang.org/p/vR7joIGicW3).
 
 ```go
   ch := make(chan int) // create unbuffered int channel
   wait := make(chan struct{}, 0) // or, create unbuffered message channel
 
-  go func () {
-     ch <- 1
-     ch <- 2 // Blocks until, 1 ch is read from ch. Blocks forever
-     wait <- struct{}{}
+  go func() {
+     ch <- 1            // blocks until main receives 1
+     ch <- 2            // blocks until main receives 2
+     wait <- struct{}{} // blocks until main receives from wait
   }()
-  <- ch // read 1
-  <- ch // wait until 2 is written
-  <- wait // for anonymous go-routine to finish. Used to explain concept
+  <-ch   // receive 1
+  <-ch   // receive 2
+  <-wait // wait for the goroutine to finish
 ```
 
-Buffered channels can be used to:
-1. Synchronize go-routines. 
-1. Create pipeline among go-routines
-1. Create unidirectional data paths e.g input channel (mnemonic: <- chan) or output channel (mnemonic: chan<-).
+Channels can be used to:
+1. Synchronize goroutines: an unbuffered send and receive happen together.
+1. Build pipelines of goroutines.
+1. Restrict direction, with receive-only (`<-chan T`) and send-only (`chan<- T`) channel types.
 
 Example of unidirectional channel:
 ```go
@@ -57,22 +57,22 @@ func squares (out chan<- int, in <-chan int) {}
 
 
 ### Closing channels
-It is not necessary to close a channel, as channels not closed are reclaimed by garbage collector. It is only necessary to close a channel 
-when sender wants receiver to know that all data has been sent. There are three ways for receiver to know channel is closed:
-1. Use `range` to read the values
-2. Use pattern `v, ok := <- ch` if ok is `false` channel is closed.
-3. Returns zero-value immediately.
+You don't have to close a channel: the garbage collector reclaims one that nothing refers to. Close a channel only to tell receivers that no more values will come, and only from the sending side. A receiver learns that a channel is closed in two ways:
+1. A `range` loop over the channel ends.
+2. `v, ok := <-ch` sets `ok` to `false`.
 
-See [example of closing a channel](https://play.golang.org/p/cvS7zpn_jqS) and receiver determining if a channel is closed using 2 and 3 above.
+A receive on a closed channel also returns the zero value at once, but the zero value alone proves nothing: a sender may have sent it.
+
+See an [example of closing a channel](https://play.golang.org/p/cvS7zpn_jqS).
 
 ### Using ok Pattern
-Similar to maps, channel return ok as true if value is read from channel. And false, it is read from closed channel.
+As with maps, the second result `ok` is `true` when a value was received, and `false` when the channel is closed and empty.
 ```go
 readInts:
 for {
 	select {
 	case x, ok := <-ints:
-		if ok == true {
+		if ok {
 			fmt.Printf("%d ", x)
 		} else {
 			fmt.Printf("\n2. readInts: Channel is closed.")
@@ -82,9 +82,12 @@ for {
 }
 ```
 
-### Closed channel returns zero-value immediately
+### Checking whether a channel is closed
+
+Go has no function that reports whether a channel is closed without receiving from it. A version of this page had this:
+
 ```go
-// isClosed checks if a channel is closed
+// Wrong: this is not a closed check.
 func isClosed(ch chan int) bool {
 	select {
 	case <-ch:
@@ -95,3 +98,19 @@ func isClosed(ch chan int) bool {
 }
 ```
 
+It returns `true` for an open channel that has a value ready, and it takes that value, so the real receiver never gets it. What it can tell you is whether a receive would succeed right now:
+
+```go
+// tryReceive receives from ch without blocking. received is false if no value
+// was ready. When received is true, ok is false if ch is closed and empty.
+func tryReceive(ch <-chan int) (v int, ok, received bool) {
+	select {
+	case v, ok = <-ch:
+		return v, ok, true
+	default:
+		return 0, false, false
+	}
+}
+```
+
+Even a correct answer goes stale at once, because another goroutine can close the channel right after you check. Design so receivers don't need to ask: `range` over the channel, or treat a close as a broadcast to every receiver. The [close-broadcast drill](https://the-gpl.com/chapters/8#drill-close-broadcast) shows the pattern.

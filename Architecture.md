@@ -2,106 +2,86 @@
 
 ## Overview
 
-`the-gpl` is a single Go binary (`module github.com/opendroid/the-gpl`, Go 1.26) that acts as both a CLI (via [cobra](https://github.com/spf13/cobra)) and an HTTP server. Every feature — chapter exercises, the Dialogflow bot, the Claude-powered tutor — is registered as a subcommand from [`main.go`](https://github.com/opendroid/the-gpl/blob/master/main.go).
+`the-gpl` is one Go binary (module `github.com/opendroid/the-gpl`, `go 1.27.5`). It is a CLI built with [cobra](https://github.com/spf13/cobra), and one of its commands, `server`, runs the website. [`main.go`](https://github.com/opendroid/the-gpl/blob/master/main.go) registers all 15 commands. See [CLI Reference](CLI-Reference).
 
 ```mermaid
 flowchart TB
     subgraph Entrypoints
-        CLI["the-gpl CLI\n(cobra commands)"]
-        HTTP["serve/web HTTP server\n(the-gpl server)"]
+        CLI["the-gpl CLI<br/>(cobra commands)"]
+        HTTP["the-gpl server<br/>(serve/web)"]
     end
 
-    CLI --> Gateway["clients.Gateway"]
-    HTTP --> Gateway
+    CLI --> Chapters["chapter1 … chapter9<br/>programs"]
+    CLI --> Tutor["aitutor<br/>(tutor command)"]
+    HTTP --> Pages["page data: modern, drills,<br/>chapter pages, demos"]
+    HTTP --> Tutor2["/ask handler"]
 
-    Gateway --> Anthropic["clients.AnthropicClient"]
-    Gateway --> Dialogflow["clients.DialogflowBot"]
-
-    Anthropic --> Claude["Anthropic Claude API"]
-    Dialogflow --> DFCloud["Google Dialogflow ES"]
+    Tutor --> Caching["clients.CachingAsker"]
+    Tutor2 --> Caching
+    Caching --> Claude["Anthropic Claude API"]
+    CLI --> DF["clients.Gateway.Converse<br/>(bot command)"] --> Dialogflow["Google Dialogflow ES"]
 ```
 
-## The `clients` package — repository pattern
+## The `clients` package
 
-External API calls are wrapped behind interfaces in `package clients` (flattened from earlier `clients/anthropic` and `clients/df` subpackages) so callers can inject mocks in tests:
+`package clients` wraps the external APIs behind interfaces, so tests can use mocks:
 
 ```go
+// The two clients, each behind its own interface.
 type AnthropicClient interface {
     Ask(ctx context.Context, systemPrompt, userContent string) (string, error)
 }
-
 type DialogflowBot interface {
     Converse(s *DialogflowSession, q string) ([]string, error)
 }
 
+// Gateway holds both and forwards calls.
 type Gateway struct {
     Dialogflow DialogflowBot
     Anthropic  AnthropicClient
 }
-
-func NewGateway(dialogflow DialogflowBot, anthropic AnthropicClient) *Gateway
 func (g *Gateway) Ask(ctx context.Context, question, chapterContext string) (string, error)
 func (g *Gateway) Converse(s *DialogflowSession, q string) ([]string, error)
-```
 
-`Gateway` is a thin, pointer-receiver aggregator — it holds both client interfaces and forwards calls, taking a caller-supplied `context.Context` rather than creating its own. Anthropic and Dialogflow are **not** forced behind one common interface: prompt-based generation and session-oriented conversation have different shapes, so each keeps its own interface. See [External Integrations](External-Integrations) for how each client is constructed and configured.
-
-Source: `clients/gateway.go`, `clients/anthropic.go`, `clients/dialogflow.go`.
-
-## Dependency injection pattern
-
-Both consumers of `Gateway` follow the same package-level-variable pattern, so tests can substitute a mock before invoking a command or handler:
-
-```go
-// chapter1/bot/chat.go, aitutor/cli.go, serve/web/web.go all follow this shape
-var gateway *clients.Gateway
-
-func handler(...) {
-    if gateway == nil || gateway.Anthropic == nil {
-        client, err := clients.NewAnthropicClient(ctx)
-        ...
-        gateway = clients.NewGateway(dialogflowBot, client)
-    }
-    answer, err := gateway.Ask(ctx, question, chapterContext)
+// Asker is the seam the tutor is built on. *Gateway satisfies it.
+type Asker interface {
+    Ask(ctx context.Context, question, chapterContext string) (string, error)
 }
 ```
 
-Tests replace `gateway` (or one of its fields) with a `mocks/clients` mock built by [gomock](https://github.com/golang/mock) — see [Testing](Testing).
+Anthropic and Dialogflow keep separate interfaces: generating one answer and holding a conversation have different shapes. Source: `clients/gateway.go`, `clients/anthropic.go`, `clients/dialogflow.go`, `clients/tutor.go`.
 
-## Request flow: the AI tutor
+## The tutor's request path
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant CLI as the-gpl tutor (cobra)
-    participant Web as GET /ask (HTTP)
-    participant GW as clients.Gateway
-    participant Claude as Anthropic API
+The site (`/ask`) and the CLI (`the-gpl tutor`) share one cache and one implementation of it. A question answered on the site costs nothing when asked again from the CLI, and the other way round.
 
-    User->>CLI: the-gpl tutor --q="..."
-    CLI->>GW: gateway.Ask(cmd.Context(), question, chapterCtx)
-    User->>Web: GET /ask?q=...&chapter=N
-    Web->>GW: gateway.Ask(r.Context(), question, chapterCtx)
-    GW->>Claude: Messages.New(systemPrompt, userContent)
-    Claude-->>GW: answer text
-    GW-->>CLI: answer
-    GW-->>Web: {"answer": "..."}
+```
+askHandler (serve/web/web.go)  ─┐
+                                ├─► clients.CachingAsker ─► clients.TutorCache
+tutor CLI (aitutor/cli.go)     ─┘         │                  (Firestore | memory)
+                                          └─► [limitedAsker, web only] ─► clients.LazyGateway ─► Gateway.Ask ─► Claude
 ```
 
-The system prompt is embedded at compile time via `//go:embed prompt.md` in `clients/gateway.go`, reading `clients/prompt.md`.
+- **`CachingAsker`** (`clients/tutor.go`) is the only place caching happens. It wraps any `Asker`; `Gateway` itself knows nothing about caching. Its `Ask` returns `(answer, cached, error)`.
+- **Cache key**: `sha256(chapter + "\n" + normalized question)`. The question is lower-cased and its whitespace collapsed. The chapter id ("8", or "" for none) is part of the key. The chapter context prose sent to the model is not, so rewording it doesn't invalidate cached answers. Matching is exact: a reworded question misses.
+- **`LazyGateway`** creates the Anthropic client only when a cache miss needs it. A cache hit is served even when no API key is available.
+- **`limitedAsker`** (`serve/web/ratelimit.go`) sits between the cache and the gateway on the web path only. Cache hits are never limited; model calls are limited per client, per instance and per day. Limits: [Configuration](Configuration#limits-on-ask).
+- **Cache failures are never fatal.** A failed read counts as a miss. A failed write is logged, and the answer is still returned.
+- **Model**: `clients.TutorMessageParams` builds every request: Claude Haiku 5.5, adaptive thinking at low effort, at most 4096 output tokens, thinking included. An answer cut off at that limit is shown with a note and is not cached. The system prompt is `clients/prompt.md`, embedded at compile time.
 
-## Request flow: the Dialogflow bot
+The web handler answers `GET /ask?q=...&chapter=N` with JSON `{"answer": "...", "cached": true|false}`.
+
+## The Dialogflow bot
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant CLI as the-gpl bot (cobra)
+    participant CLI as the-gpl bot
     participant GW as clients.Gateway
     participant DF as Google Dialogflow ES
 
     User->>CLI: the-gpl bot --project=... --chat
     CLI->>GW: clients.NewDialogflowClient(ctx, logger, project, lang)
-    GW->>DF: dialogflow.NewSessionsClient(...)
     loop each line of input
         CLI->>GW: gateway.Converse(session, question)
         GW->>DF: DetectIntent(...)
@@ -110,7 +90,28 @@ sequenceDiagram
     end
 ```
 
-`NewDialogflowClient` returns `(DialogflowBot, error)` — it does not log-and-return-nil. The caller (`chapter1/bot/cli.go`) decides how to handle a failed connection (it logs and leaves the bot unset, so `chatWithBot` degrades gracefully instead of crashing).
+`NewDialogflowClient` returns `(DialogflowBot, error)`. The caller (`chapter1/bot/cli.go`) decides what to do when the connection fails.
+
+## The web server
+
+`web.Start` (`serve/web/web.go`) does this, in order:
+
+1. If `GPL_PATH` is set, it changes into that directory, so every relative path the server reads resolves there (`serve/web/sitedir.go`).
+2. It parses the page templates from `public/templates/`. If there are none, the `server` command exits with code 1 and prints how to run it from a clone or with `GPL_PATH`.
+3. It registers every route in the `handlers` map and listens.
+
+Nothing reads `public/` before `Start`, so the CLI's other commands run from any directory.
+
+Routes, by kind:
+
+| Kind | Paths |
+|---|---|
+| Pages | `/`, `/chapters`, `/chapters/1` to `/chapters/9`, `/modern`, `/ask-page`, `/demos`, `/about` |
+| Demos | `/lis`, `/mandel`, `/mandelbw`, `/sinc`, `/sq`, `/egg`, `/valley`, plus the images and SVGs they load |
+| Tutor API | `/ask` (JSON) |
+| Generated from Go data | `/sitemap.xml`, `/feed.xml` |
+| Files | `/robots.txt`, `/llms.txt`, `/BingSiteAuth.xml`, favicons, `/public/css/`, `/public/images/` |
+| Tools | `/post` and `/index` (request inspector, sent with `X-Robots-Tag: noindex`), `/who`, `/counter`, `/search`, `/test` |
 
 ## Package relationships
 
@@ -125,16 +126,22 @@ flowchart LR
     main.go --> aitutor
     main.go --> serve_web["serve/web"]
 
-    chapter1_bot["chapter1/bot"] --> clients
-    aitutor --> clients
     serve_web --> clients
-    clients --> mocks_clients["mocks/clients (tests only)"]
+    serve_web --> modern
+    serve_web --> drills
+    serve_web --> chapter3
+    serve_web --> chapter1_lis["chapter1/lissajous"]
+    serve_web --> chapter8_search["chapter8/search"]
+    aitutor --> clients
+    chapter1_bot["chapter1/bot"] --> clients
+    tutorcompare["tools/tutorcompare"] --> clients
+    tutorcompare --> serve_web
 ```
 
-`chapter3`, `chapter4`, `chapter6`, `chapter9` are self-contained (no dependency on `clients`) — see [Repository Structure](Repository-Structure) for what each chapter demonstrates.
+`chapter3` has no CLI command; its programs run as the web demos. `chapter4`, `chapter6` and `chapter9` have no CLI command either. Their code is exercised by tests and shown on the chapter pages. See [Repository Structure](Repository-Structure).
 
 ## Next
 
-- [Repository Structure](Repository-Structure) — what lives in each directory
-- [CLI Reference](CLI-Reference) — every command that drives this architecture
-- [External Integrations](External-Integrations) — Anthropic/Dialogflow/Cloud Run details
+- [Site Content](Site-Content): how the chapter pages, `/modern` and drills are built and checked
+- [CLI Reference](CLI-Reference): every command
+- [External Integrations](External-Integrations): Anthropic, Firestore, Dialogflow, Cloud Run

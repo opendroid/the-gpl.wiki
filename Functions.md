@@ -14,5 +14,7 @@ Work in progress.
 1. [Solution pattern 1](https://play.golang.org/p/av00hgIuNXL)
 1. [Solution pattern 2](https://play.golang.org/p/a5G55hhWehH)
 
+The capture problem is gone since Go 1.22: each loop iteration now has its own variable, so closures made in a loop see different values. It still happens in a module whose `go.mod` names Go 1.21 or earlier, and the Playground may run these snippets with the new rule. The [loop-variables drill](https://the-gpl.com/chapters/5#drill-loop-variables) runs the same program under both rules.
+
 ## Panic 
 1. [Panic and print-stack](https://play.golang.org/p/ZEHY01w4zZM)
