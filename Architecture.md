@@ -2,7 +2,7 @@
 
 ## Overview
 
-`the-gpl` is one Go binary (module `github.com/opendroid/the-gpl`, `go 1.27.5`). It is a CLI built with [cobra](https://github.com/spf13/cobra), and one of its commands, `server`, runs the website. [`main.go`](https://github.com/opendroid/the-gpl/blob/master/main.go) registers all 15 commands. See [CLI Reference](CLI-Reference).
+`the-gpl` is one Go binary (module `github.com/opendroid/the-gpl`, `go 1.27.5`). It is a CLI built with [cobra](https://github.com/spf13/cobra), and one of its commands, `server`, runs the website. [`main.go`](https://github.com/opendroid/the-gpl/blob/master/main.go) registers all 16 commands. See [CLI Reference](CLI-Reference).
 
 ```mermaid
 flowchart TB

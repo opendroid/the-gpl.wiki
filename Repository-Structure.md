@@ -4,10 +4,10 @@ Every top-level directory, why it exists, and what it shows. See [Architecture](
 
 | Path | Purpose |
 |---|---|
-| `main.go` | Entry point. Registers the 15 commands on the root command: `bot`, `fetch`, `lissajous`, `stt`, `mas`, `bits`, `temp`, `parse`, `degrees`, `count`, `service`, `client`, `du`, `tutor`, `server`. |
+| `main.go` | Entry point. Registers the 16 commands on the root command: `bot`, `fetch`, `dup`, `lissajous`, `stt`, `mas`, `bits`, `temp`, `parse`, `degrees`, `count`, `service`, `client`, `du`, `tutor`, `server`. |
 | `main_test.go` | Runs the CLI's commands as subprocesses from an empty directory, so they keep working outside a clone. Also starts the server with `GPL_PATH`. |
 | `cmd/` | The cobra root command (`the-gpl`) and shared CLI plumbing. |
-| `chapter1/` | Lissajous GIFs (`lissajous/`), concurrent HTTP fetch (`channels/`), maps, arrays and strings (`mas/`), the Dialogflow bot (`bot/`), Speech-to-Text (`livecaption/`). |
+| `chapter1/` | Duplicate-line counting (`dup/`), Lissajous GIFs (`lissajous/`), concurrent HTTP fetch (`channels/`), maps, arrays and strings (`mas/`), the Dialogflow bot (`bot/`), Speech-to-Text (`livecaption/`). |
 | `chapter2/` | Bit counting (`bitsCount/`), temperature conversion (`tempConv/`). |
 | `chapter3/` | Mandelbrot fractals, 3-D surfaces (sinc, egg, valley, square), string helpers (`tstrings/`). These run as the site's demos. |
 | `chapter4/` | Arrays, slices, maps, structs, JSON, a GitHub issue-search client. |

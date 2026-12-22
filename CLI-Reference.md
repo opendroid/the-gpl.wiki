@@ -1,6 +1,6 @@
 # CLI Reference
 
-All 15 commands are subcommands of the `the-gpl` binary (cobra), registered in [`main.go`](https://github.com/opendroid/the-gpl/blob/master/main.go). Each command's source is in its package's `cli.go`. For built-in help, run `the-gpl --help` or `the-gpl <command> --help`. Cobra also adds `completion` and `help`.
+All 16 commands are subcommands of the `the-gpl` binary (cobra), registered in [`main.go`](https://github.com/opendroid/the-gpl/blob/master/main.go). Each command's source is in its package's `cli.go`. For built-in help, run `the-gpl --help` or `the-gpl <command> --help`. Cobra also adds `completion` and `help`.
 
 Write flags with two dashes: `--port=8080`. Cobra reads a single dash followed by several letters as a group of shorthand flags.
 
@@ -90,12 +90,23 @@ the-gpl fetch --site=https://go.dev --site=https://pkg.go.dev
 | Flag | Default | Description |
 |---|---|---|
 | `--cycles` | `2` | Number of oscillations |
-| `--size` | `512` | Width and height in pixels |
+| `--size` | `512` | Half the width and height in pixels: `256` makes a 512×512 GIF |
 | `--frames` | `10` | Number of frames |
 | `--file` | `lis.gif` | Output file |
 
 ```bash
 the-gpl lissajous --file=lis.gif --size=256 --frames=5 --cycles=3
+```
+
+A flag below 1, or a file it can't write, is an error: the command exits 1 and leaves no partial file.
+
+## `dup`: duplicate lines
+
+Prints each line that occurs more than once, with its count, the most frequent first. It reads the files it is given, or standard input when there are none. Given files, it also prints the files each line is in (Exercise 1.4). A file it can't read is reported, the rest are still counted, and the command exits 1. No flags.
+
+```bash
+printf 'go\nrust\ngo\n' | the-gpl dup
+the-gpl dup notes.txt todo.txt
 ```
 
 ## `mas`: maps, arrays and slices
