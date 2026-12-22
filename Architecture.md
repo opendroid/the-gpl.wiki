@@ -20,6 +20,7 @@ flowchart TB
     Tutor2 --> Caching
     Caching --> Claude["Anthropic Claude API"]
     CLI --> DF["clients.Gateway.Converse<br/>(bot command)"] --> Dialogflow["Google Dialogflow ES"]
+    HTTP --> Search["/search handler"] --> WS["clients.Gateway.Search"] --> Wikipedia["Wikipedia search API"]
 ```
 
 ## The `clients` package
@@ -27,21 +28,27 @@ flowchart TB
 `package clients` wraps the external APIs behind interfaces, so tests can use mocks:
 
 ```go
-// The two clients, each behind its own interface.
+// The three clients, each behind its own interface.
 type AnthropicClient interface {
     Ask(ctx context.Context, systemPrompt, userContent string) (string, error)
 }
 type DialogflowBot interface {
     Converse(s *DialogflowSession, q string) ([]string, error)
 }
+type WikiSearcher interface { // made by NewWikiSearch()
+    Search(ctx context.Context, query string) ([]WikiResult, error)
+}
 
-// Gateway holds both and forwards calls.
+// Gateway holds them and forwards calls. A caller sets only the clients it uses.
 type Gateway struct {
     Dialogflow DialogflowBot
     Anthropic  AnthropicClient
+    Wiki       WikiSearcher
 }
+func NewGateway(dialogflow DialogflowBot, anthropic AnthropicClient, wiki WikiSearcher) *Gateway
 func (g *Gateway) Ask(ctx context.Context, question, chapterContext string) (string, error)
 func (g *Gateway) Converse(s *DialogflowSession, q string) ([]string, error)
+func (g *Gateway) Search(ctx context.Context, query string) ([]WikiResult, error)
 
 // Asker is the seam the tutor is built on. *Gateway satisfies it.
 type Asker interface {
@@ -49,7 +56,7 @@ type Asker interface {
 }
 ```
 
-Anthropic and Dialogflow keep separate interfaces: generating one answer and holding a conversation have different shapes. Source: `clients/gateway.go`, `clients/anthropic.go`, `clients/dialogflow.go`, `clients/tutor.go`.
+Each client keeps its own interface: generating one answer, holding a conversation and searching have different shapes. `chapter8/search` asks only for a `Searcher` (one `Search` method), which `*Gateway` satisfies, so its tests pass a fake. Source: `clients/gateway.go`, `clients/anthropic.go`, `clients/dialogflow.go`, `clients/wikisearch.go`, `clients/tutor.go`.
 
 ## The tutor's request path
 
@@ -107,11 +114,11 @@ Routes, by kind:
 | Kind | Paths |
 |---|---|
 | Pages | `/`, `/chapters`, `/chapters/1` to `/chapters/9`, `/modern`, `/ask-page`, `/demos`, `/about` |
-| Demos | `/lis`, `/mandel`, `/mandelbw`, `/sinc`, `/sq`, `/egg`, `/valley`, plus the images and SVGs they load |
+| Demos | `/lis`, `/mandel`, `/mandelbw`, `/sinc`, `/sq`, `/egg`, `/valley`, plus the images and SVGs they load; `/search` (Wikipedia search with a `context` deadline, sent with `X-Robots-Tag: noindex`) |
 | Tutor API | `/ask` (JSON) |
 | Generated from Go data | `/sitemap.xml`, `/feed.xml` |
 | Files | `/robots.txt`, `/llms.txt`, `/BingSiteAuth.xml`, favicons, `/public/css/`, `/public/images/` |
-| Tools | `/post` and `/index` (request inspector, sent with `X-Robots-Tag: noindex`), `/who`, `/counter`, `/search` (Wikipedia search with a `context` deadline, sent with `X-Robots-Tag: noindex`), `/test` |
+| Tools | `/post` and `/index` (request inspector, sent with `X-Robots-Tag: noindex`), `/who`, `/counter`, `/test` |
 
 ## Package relationships
 
@@ -132,6 +139,7 @@ flowchart LR
     serve_web --> chapter3
     serve_web --> chapter1_lis["chapter1/lissajous"]
     serve_web --> chapter8_search["chapter8/search"]
+    chapter8_search --> clients
     aitutor --> clients
     chapter1_bot["chapter1/bot"] --> clients
     tutorcompare["tools/tutorcompare"] --> clients

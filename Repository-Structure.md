@@ -14,10 +14,10 @@ Every top-level directory, why it exists, and what it shows. See [Architecture](
 | `chapter5/` | HTML traversal, a web crawler, topological sort, variadic functions, closures (`parse` command). |
 | `chapter6/` | The `IntSet` bit-vector type, pointer and value receivers. |
 | `chapter7/` | `io.Writer` counters, temperature flags as `flag.Value` (`degrees`, `count` commands). |
-| `chapter8/` | TCP clock, reverb, FTP and chat services and clients (`service`, `client`), concurrent disk usage (`du`), concurrent web search (`search/`). |
+| `chapter8/` | TCP clock, reverb, FTP and chat services and clients (`service`, `client`), concurrent disk usage (`du`), web search with a deadline (`search/`, the `/search` page). |
 | `chapter9/` | `sync.Mutex` and `sync.RWMutex` banks, `sync.Once`, a concurrency-safe memoizing cache. No CLI command; covered by tests. |
 | `aitutor/` | The `tutor` command. |
-| `clients/` | Wrappers around external APIs: `AnthropicClient`, `DialogflowBot`, the `Gateway` that holds them, and the tutor's cache (`tutor.go`, `tutorcache.go`) and daily budget (`tutorbudget.go`). |
+| `clients/` | Wrappers around external APIs: `AnthropicClient`, `DialogflowBot`, `WikiSearcher`, the `Gateway` that holds them, and the tutor's cache (`tutor.go`, `tutorcache.go`) and daily budget (`tutorbudget.go`). |
 | `serve/web/` | The web server: handlers, page data, chapter pages, `/modern` page, tutor page and limits, sitemap and feed. |
 | `modern/` | Data for `/modern`: changes to Go since the book, with example tests. See [Site Content](Site-Content). |
 | `drills/` | Idiom drills and the harness that runs each under its own `go.mod`. See [Site Content](Site-Content). |
