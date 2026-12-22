@@ -111,7 +111,7 @@ Routes, by kind:
 | Tutor API | `/ask` (JSON) |
 | Generated from Go data | `/sitemap.xml`, `/feed.xml` |
 | Files | `/robots.txt`, `/llms.txt`, `/BingSiteAuth.xml`, favicons, `/public/css/`, `/public/images/` |
-| Tools | `/post` and `/index` (request inspector, sent with `X-Robots-Tag: noindex`), `/who`, `/counter`, `/search`, `/test` |
+| Tools | `/post` and `/index` (request inspector, sent with `X-Robots-Tag: noindex`), `/who`, `/counter`, `/search` (Wikipedia search with a `context` deadline, sent with `X-Robots-Tag: noindex`), `/test` |
 
 ## Package relationships
 

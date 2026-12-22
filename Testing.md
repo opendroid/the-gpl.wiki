@@ -37,7 +37,7 @@ See `clients/gateway_test.go`, `chapter1/bot/cli_test.go` and `serve/web/ask_tes
 
 ## Network
 
-Most tests that used to fetch real sites now run against local `httptest` servers: `chapter1/channels`, `chapter5` (parsing), `chapter8/search/google`, `clients` (the Anthropic client) and `tools/tutorcompare`.
+Most tests that used to fetch real sites now run against local `httptest` servers: `chapter1/channels`, `chapter5` (parsing), `chapter8/search/wikipedia` and `chapter8/search`, `clients` (the Anthropic client) and `tools/tutorcompare`.
 
 Two kinds of test still don't run fully offline:
 
